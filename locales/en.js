@@ -34,7 +34,7 @@ window.SFY_LOCALES["en"] = {
   },
   work: {
     title: "Selected Work.",
-    subtitle: "From compact business websites to custom web platforms.",
+    subtitle: "Distinct website concepts.",
     hofHoeheCategory: "Real Estate · Custom Web Platform",
     hofHoeheDesc: "A digital real estate platform featuring interactive apartment search, transparent total-cost breakdowns, and online viewing booking.",
     hofHoeheF1: "Interactive apartment search & map",
@@ -62,6 +62,8 @@ window.SFY_LOCALES["en"] = {
     lozAlt: "Homepage of the Loz website concept",
     lozAria: "Loz – open website concept live demo (new tab)",
     cta: "Live Demo",
+    moreBtn: "View more projects ↓",
+    lessBtn: "Show fewer projects ↑",
     note: "Featured projects are independently created website concepts."
   },
   price: {

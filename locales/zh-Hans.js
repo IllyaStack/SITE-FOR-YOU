@@ -34,7 +34,7 @@ window.SFY_LOCALES["zh-Hans"] = {
   },
   work: {
     title: "精选作品。",
-    subtitle: "从精简高效的企业官网到量身定制的交互式网络平台。",
+    subtitle: "不同行业的网站设计概念。",
     hofHoeheCategory: "房地产 · 定制网络平台",
     hofHoeheDesc: "集交互式房源搜索、透明总费用明细与在线预约看房于一体的数字化房产平台。",
     hofHoeheF1: "交互式房源搜索与地图",
@@ -62,6 +62,8 @@ window.SFY_LOCALES["zh-Hans"] = {
     lozAlt: "Loz 网站概念首页预览",
     lozAria: "Loz – 打开网站概念在线演示（新标签页）",
     cta: "在线演示",
+    moreBtn: "查看更多项目 ↓",
+    lessBtn: "收起更多项目 ↑",
     note: "所展示作品均为独立设计开发的网站概念演示。"
   },
   price: {

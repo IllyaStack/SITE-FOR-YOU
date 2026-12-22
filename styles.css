@@ -334,6 +334,40 @@ h2 { font-size: clamp(2rem, 6.5vw, 4rem); line-height: 1.04; letter-spacing: -.0
 @media (max-width: 599px) {
   .project--flagship .project__info { flex-wrap: wrap; gap: 14px; }
 }
+.work__more {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows .42s var(--ease), opacity .34s var(--ease);
+}
+.work__more[hidden] {
+  display: none;
+}
+.work__more.is-open {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+.work__more-in {
+  min-height: 0;
+  overflow: hidden;
+  display: grid;
+  gap: 40px 24px;
+}
+.work__more.is-settled .work__more-in {
+  overflow: visible;
+}
+.work__actions {
+  margin-top: 32px;
+  display: flex;
+  justify-content: flex-start;
+}
+.work__toggle {
+  width: auto;
+  min-height: 44px;
+  padding: 0 22px;
+  font-size: .875rem;
+}
 
 /* ---------- Pricing (1. Interactive Pricing Cards + 4.2 Card Lighting) ----------
    Hinter jeder Karte liegt ein eigenes ::before-Halo (z-index: -1, filter: blur),
@@ -960,6 +994,7 @@ input:autofill { box-shadow: 0 0 0 1000px var(--dark) inset; -webkit-text-fill-c
   .hero__cta { justify-items: end; }
   .hero__cta .btn { width: auto; }
   .work { grid-template-columns: 1fr 1fr; }
+  .work__more-in { grid-template-columns: 1fr 1fr; }
   .project--featured { grid-column: 1 / -1; }
   .care { grid-template-columns: 1fr 1fr; }
   .care__item { padding: 36px; }

@@ -34,7 +34,7 @@ window.SFY_LOCALES["tr"] = {
   },
   work: {
     title: "Seçilmiş Çalışmalar.",
-    subtitle: "Kompakt kurumsal web sitelerinden özel web platformlarına.",
+    subtitle: "Farklı web sitesi konseptleri.",
     hofHoeheCategory: "Gayrimenkul · Özel Web Platformu",
     hofHoeheDesc: "Etkileşimli daire arama, şeffaf toplam maliyet dökümü ve çevrimiçi daire gezisi randevusu sunan dijital gayrimenkul platformu.",
     hofHoeheF1: "Etkileşimli daire arama ve harita",
@@ -62,6 +62,8 @@ window.SFY_LOCALES["tr"] = {
     lozAlt: "Loz web sitesi konseptinin ana sayfası",
     lozAria: "Loz – web sitesi konseptini canlı demo olarak aç (yeni sekme)",
     cta: "Canlı Demo",
+    moreBtn: "Daha fazla proje gör ↓",
+    lessBtn: "Daha az proje göster ↑",
     note: "Gösterilen çalışmalar bağımsız olarak hazırlanmış web sitesi konseptleridir."
   },
   price: {

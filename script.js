@@ -246,7 +246,16 @@
         else if (!e.isIntersecting) e.target.classList.remove("is-in");
       });
     }, { threshold: [0, 0.04, 0.12], rootMargin: "0px 0px -40px 0px" });
-    reveals.forEach(function (el) { io.observe(el); });
+    var projectIo = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting || e.intersectionRatio > 0) e.target.classList.add("is-in");
+        else e.target.classList.remove("is-in");
+      });
+    }, { threshold: [0, 0.01], rootMargin: "80px 0px 80px 0px" });
+    reveals.forEach(function (el) {
+      if (el.classList.contains("project")) projectIo.observe(el);
+      else io.observe(el);
+    });
 
     if (form) {
       new IntersectionObserver(function (entries) {
@@ -316,6 +325,58 @@
       card.classList.add("is-live");
     }
   });
+
+  var workMore = $("#work-more");
+  var workToggle = $("#work-toggle");
+  if (workMore && workToggle) {
+    var workMoreTimer = 0;
+    var updateWorkToggleLabel = function (expanded) {
+      setDynamicText(
+        workToggle,
+        expanded
+          ? tr("work.lessBtn", "Weniger Projekte anzeigen \u2191")
+          : tr("work.moreBtn", "Weitere Projekte ansehen \u2193")
+      );
+    };
+    workToggle.addEventListener("click", function () {
+      var willOpen = workToggle.getAttribute("aria-expanded") !== "true";
+      clearTimeout(workMoreTimer);
+      workToggle.setAttribute("aria-expanded", willOpen ? "true" : "false");
+      workToggle.setAttribute("data-i18n", willOpen ? "work.lessBtn" : "work.moreBtn");
+      updateWorkToggleLabel(willOpen);
+      if (willOpen) {
+        workMore.hidden = false;
+        workMore.setAttribute("aria-hidden", "false");
+        $$(".reveal", workMore).forEach(function (r) { r.classList.add("is-in"); });
+        void workMore.offsetHeight;
+        workMore.classList.add("is-open");
+        if (reduceMotion) {
+          workMore.classList.add("is-settled");
+        } else {
+          workMoreTimer = setTimeout(function () {
+            if (workMore.classList.contains("is-open")) workMore.classList.add("is-settled");
+          }, 440);
+        }
+      } else {
+        workMore.classList.remove("is-settled");
+        workMore.classList.remove("is-open");
+        if (reduceMotion) {
+          workMore.hidden = true;
+          workMore.setAttribute("aria-hidden", "true");
+        } else {
+          workMoreTimer = setTimeout(function () {
+            if (!workMore.classList.contains("is-open")) {
+              workMore.hidden = true;
+              workMore.setAttribute("aria-hidden", "true");
+            }
+          }, 440);
+        }
+      }
+    });
+    document.addEventListener("sfy:langchange", function () {
+      updateWorkToggleLabel(workToggle.getAttribute("aria-expanded") === "true");
+    });
+  }
 
   /* ---------- E-Mail-Alternative ---------- */
   var mail = (cfg.email || "").trim();

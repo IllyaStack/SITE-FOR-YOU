@@ -34,7 +34,7 @@ window.SFY_LOCALES["it"] = {
   },
   work: {
     title: "Lavori selezionati.",
-    subtitle: "Dai siti aziendali compatti alle piattaforme web su misura.",
+    subtitle: "Diversi concept di siti web.",
     hofHoeheCategory: "Immobiliare · Piattaforma web su misura",
     hofHoeheDesc: "Una piattaforma immobiliare digitale con ricerca interattiva degli appartamenti, costi complessivi trasparenti e prenotazione online delle visite.",
     hofHoeheF1: "Ricerca interattiva e mappa degli appartamenti",
@@ -62,6 +62,8 @@ window.SFY_LOCALES["it"] = {
     lozAlt: "Pagina iniziale del concept di sito web Loz",
     lozAria: "Loz – apri la live demo del concept (nuova scheda)",
     cta: "Live Demo",
+    moreBtn: "Vedi altri progetti ↓",
+    lessBtn: "Mostra meno progetti ↑",
     note: "I progetti mostrati sono concept di siti web realizzati in modo indipendente."
   },
   price: {

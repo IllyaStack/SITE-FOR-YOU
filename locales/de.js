@@ -34,7 +34,7 @@ window.SFY_LOCALES["de"] = {
   },
   work: {
     title: "Ausgewählte Arbeiten.",
-    subtitle: "Von kompakten Unternehmenswebsites bis hin zu individuellen Webplattformen.",
+    subtitle: "Unterschiedliche Website-Konzepte.",
     hofHoeheCategory: "Immobilien · Individuelle Webplattform",
     hofHoeheDesc: "Eine digitale Immobilienplattform mit interaktiver Wohnungssuche, transparenten Gesamtkosten und Online-Besichtigungsbuchung.",
     hofHoeheF1: "Interaktive Wohnungssuche und Karte",
@@ -62,6 +62,8 @@ window.SFY_LOCALES["de"] = {
     lozAlt: "Startseite des Website-Konzepts Loz",
     lozAria: "Loz – Website-Konzept als Live-Demo öffnen (neuer Tab)",
     cta: "Live-Demo",
+    moreBtn: "Weitere Projekte ansehen ↓",
+    lessBtn: "Weniger Projekte anzeigen ↑",
     note: "Gezeigte Arbeiten sind eigenständig erstellte Website-Konzepte."
   },
   price: {
