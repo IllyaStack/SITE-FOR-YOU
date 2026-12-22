@@ -306,6 +306,34 @@ h2 { font-size: clamp(2rem, 6.5vw, 4rem); line-height: 1.04; letter-spacing: -.0
 .project:not(.is-live) .project__link { cursor: default; }
 .project--featured .project__media { aspect-ratio: 16 / 10; }
 .project--featured .project__info h3 { font-size: clamp(1.5rem, 4vw, 2.25rem); }
+.project--flagship .project__info { padding-top: 20px; gap: 20px 32px; }
+.project--flagship .project__info-main { min-width: 0; max-width: 44rem; }
+.project--flagship-primary .project__info h3 { font-size: clamp(1.75rem, 4.4vw, 2.6rem); }
+.project--flagship .project__category { margin-top: 4px; color: var(--muted); font-size: .9375rem; }
+.project--flagship .project__desc { margin-top: 12px; color: var(--dark); font-size: 1rem; line-height: 1.55; max-width: 38em; }
+.project--flagship .project__features {
+  margin-top: 14px;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 22px;
+  color: var(--muted);
+  font-size: .875rem;
+  line-height: 1.5;
+}
+.project--flagship .project__features li {
+  position: relative;
+  padding-inline-start: 14px;
+}
+.project--flagship .project__features li::before {
+  content: "–";
+  position: absolute;
+  inset-inline-start: 0;
+  color: rgba(21, 23, 25, .36);
+}
+@media (max-width: 599px) {
+  .project--flagship .project__info { flex-wrap: wrap; gap: 14px; }
+}
 
 /* ---------- Pricing (1. Interactive Pricing Cards + 4.2 Card Lighting) ----------
    Hinter jeder Karte liegt ein eigenes ::before-Halo (z-index: -1, filter: blur),
@@ -886,6 +914,9 @@ input:autofill { box-shadow: 0 0 0 1000px var(--dark) inset; -webkit-text-fill-c
   [dir="rtl"] .btn:hover .arrow--right {
     transform: scaleX(-1) translateX(3px);
   }
+}
+[dir="rtl"] .project__info h3 {
+  text-align: right;
 }
 [dir="rtl"] .project.is-live .project__cta::after {
   content: " ↖";

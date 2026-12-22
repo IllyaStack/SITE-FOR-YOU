@@ -19,8 +19,10 @@ window.SITE_CONFIG = {
      image = Screenshot (1440×900 WebP) plus gleichnamige Datei "-720.webp" (720×450)
      für kleine Bildschirme. Leer = gestalteter Platzhalter. */
   projects: {
-    h11:       { url: "https://illyastack.github.io/H11-demo/",            image: "assets/portfolio/h11.webp" },       // H11 Neubau
-    hairnails: { url: "https://illyastack.github.io/HairNails-demo/",      image: "assets/portfolio/hairnails.webp" }, // Hairnails
-    loz:       { url: "https://illyastack.github.io/loz-redesign-demo/",   image: "assets/portfolio/loz.webp" }        // Loz
+    hofHoehe:  { url: "https://illyastack.github.io/HOF-H-HE/#/",                                        image: "assets/portfolio/hof-hoehe.webp" },  // HOF & HÖHE
+    kanteKalk: { url: "https://illyastack.github.io/KANTE-KALK-Meisterhafte-Malerarbeiten-in-Wien/",     image: "assets/portfolio/kante-kalk.webp" }, // KANTE & KALK
+    h11:       { url: "https://illyastack.github.io/H11-demo/",                                          image: "assets/portfolio/h11.webp" },        // H11 Neubau
+    hairnails: { url: "https://illyastack.github.io/HairNails-demo/",                                    image: "assets/portfolio/hairnails.webp" },  // Hairnails
+    loz:       { url: "https://illyastack.github.io/loz-redesign-demo/",                                 image: "assets/portfolio/loz.webp" }         // Loz
   }
 };
