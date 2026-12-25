@@ -222,6 +222,15 @@ window.SFY_LOCALES["de"] = {
     impressum: "Impressum",
     privacy: "Datenschutz"
   },
+  notfound: {
+    metaTitle: "404 — Seite nicht gefunden | SITE FOR YOU.",
+    metaDesc: "Diese Seite existiert nicht oder wurde verschoben.",
+    eyebrow: "FEHLER 404",
+    title: "Hier ist nichts.",
+    desc: "Diese Seite existiert nicht oder wurde verschoben.",
+    ctaHome: "Zur Startseite",
+    ctaPartner: "Für Partner"
+  },
   teaser: {
     eyebrow: "Für Unternehmen & Partner",
     title: "Gemeinsam mehr erreichen.",

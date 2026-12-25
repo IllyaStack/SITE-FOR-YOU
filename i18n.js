@@ -168,6 +168,10 @@
       document.title = t("meta.privacyTitle");
       var descPriv = document.querySelector('meta[name="description"]');
       if (descPriv) descPriv.setAttribute("content", t("meta.privacyDesc"));
+    } else if (pageType === "notfound") {
+      document.title = t("notfound.metaTitle");
+      var descNf = document.querySelector('meta[name="description"]');
+      if (descNf) descNf.setAttribute("content", t("notfound.metaDesc"));
     } else if (pageType === "partner") {
       document.title = t("partner.meta.title");
       var descPartner = document.querySelector('meta[name="description"]');
@@ -272,6 +276,10 @@
   }
 
   function getBasePath() {
+    var pageType = document.body ? (document.body.getAttribute("data-page") || "home") : "home";
+    if (pageType === "notfound" && window.location.protocol !== "file:") {
+      return "/";
+    }
     var path = window.location.pathname || "/";
     var basePath = path
       .replace(/\/(en|uk|tr|it|zh|ar)(\/(index\.html)?)?$/i, "/")
@@ -279,7 +287,7 @@
       .replace(
         /\/(?:index\.html|(?:impressum|datenschutz)(?:\.html)?\/?)$/i,
         "/"
-    );
+      );
     if (basePath.slice(-1) !== "/") basePath += "/";
     return basePath;
   }
@@ -301,8 +309,8 @@
     var routes = {
       "home": isFile ? (prefix + "index.html") : prefix,
       "partner": isFile ? (prefix + "partner/index.html") : (prefix + "partner/"),
-      "impressum": prefix + "impressum.html",
-      "privacy": prefix + "datenschutz.html",
+      "impressum": isFile ? (prefix + "impressum.html") : (prefix + "impressum"),
+      "privacy": isFile ? (prefix + "datenschutz.html") : (prefix + "datenschutz"),
       "home-contact": isFile
         ? (pageType === "home" ? "#kontakt" : (prefix + "index.html#kontakt"))
         : (pageType === "home" ? "#kontakt" : (prefix + "#kontakt"))
@@ -323,13 +331,13 @@
     if (fav) {
       fav.setAttribute("href", basePath + "assets/favicon.svg");
     }
-    var impLinks = document.querySelectorAll('a[href*="impressum.html"]');
+    var impLinks = document.querySelectorAll('a[href*="impressum"]');
     for (var i = 0; i < impLinks.length; i++) {
-      impLinks[i].setAttribute("href", basePath + "impressum.html");
+      impLinks[i].setAttribute("href", basePath + "impressum");
     }
-    var privLinks = document.querySelectorAll('a[href*="datenschutz.html"]');
+    var privLinks = document.querySelectorAll('a[href*="datenschutz"]');
     for (var j = 0; j < privLinks.length; j++) {
-      privLinks[j].setAttribute("href", basePath + "datenschutz.html");
+      privLinks[j].setAttribute("href", basePath + "datenschutz");
     }
     var imgs = document.querySelectorAll('img[src*="assets/"]');
     for (var k = 0; k < imgs.length; k++) {

@@ -222,6 +222,15 @@ window.SFY_LOCALES["zh-Hans"] = {
     impressum: "法律声明",
     privacy: "隐私政策"
   },
+  notfound: {
+    metaTitle: "404 — 页面未找到 | SITE FOR YOU.",
+    metaDesc: "该页面不存在或已被移动。",
+    eyebrow: "错误 404",
+    title: "这里什么都没有。",
+    desc: "该页面不存在或已被移动。",
+    ctaHome: "返回首页",
+    ctaPartner: "合作伙伴"
+  },
   teaser: {
     eyebrow: "致企业与合作伙伴",
     title: "携手共创更多可能。",

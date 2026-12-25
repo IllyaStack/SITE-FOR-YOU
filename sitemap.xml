@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://siteforyou.at/</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://siteforyou.at/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://siteforyou.at/en/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://siteforyou.at/uk/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://siteforyou.at/tr/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://siteforyou.at/it/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://siteforyou.at/zh/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://siteforyou.at/ar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://siteforyou.at/"/>
+  </url>
+  <url>
+    <loc>https://siteforyou.at/en/</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://siteforyou.at/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://siteforyou.at/en/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://siteforyou.at/uk/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://siteforyou.at/tr/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://siteforyou.at/it/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://siteforyou.at/zh/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://siteforyou.at/ar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://siteforyou.at/"/>
+  </url>
+  <url>
+    <loc>https://siteforyou.at/uk/</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://siteforyou.at/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://siteforyou.at/en/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://siteforyou.at/uk/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://siteforyou.at/tr/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://siteforyou.at/it/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://siteforyou.at/zh/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://siteforyou.at/ar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://siteforyou.at/"/>
+  </url>
+  <url>
+    <loc>https://siteforyou.at/tr/</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://siteforyou.at/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://siteforyou.at/en/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://siteforyou.at/uk/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://siteforyou.at/tr/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://siteforyou.at/it/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://siteforyou.at/zh/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://siteforyou.at/ar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://siteforyou.at/"/>
+  </url>
+  <url>
+    <loc>https://siteforyou.at/it/</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://siteforyou.at/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://siteforyou.at/en/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://siteforyou.at/uk/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://siteforyou.at/tr/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://siteforyou.at/it/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://siteforyou.at/zh/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://siteforyou.at/ar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://siteforyou.at/"/>
+  </url>
+  <url>
+    <loc>https://siteforyou.at/zh/</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://siteforyou.at/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://siteforyou.at/en/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://siteforyou.at/uk/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://siteforyou.at/tr/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://siteforyou.at/it/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://siteforyou.at/zh/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://siteforyou.at/ar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://siteforyou.at/"/>
+  </url>
+  <url>
+    <loc>https://siteforyou.at/ar/</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://siteforyou.at/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://siteforyou.at/en/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://siteforyou.at/uk/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://siteforyou.at/tr/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://siteforyou.at/it/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://siteforyou.at/zh/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://siteforyou.at/ar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://siteforyou.at/"/>
+  </url>
+  <url>
+    <loc>https://siteforyou.at/partner/</loc>
+  </url>
+</urlset>

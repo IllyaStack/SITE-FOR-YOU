@@ -222,6 +222,15 @@ window.SFY_LOCALES["tr"] = {
     impressum: "Künye",
     privacy: "Gizlilik"
   },
+  notfound: {
+    metaTitle: "404 — Sayfa Bulunamadı | SITE FOR YOU.",
+    metaDesc: "Bu sayfa mevcut değil veya taşınmış.",
+    eyebrow: "HATA 404",
+    title: "Burada bir şey yok.",
+    desc: "Bu sayfa mevcut değil veya taşınmış.",
+    ctaHome: "Ana sayfaya dön",
+    ctaPartner: "İş Ortakları"
+  },
   teaser: {
     eyebrow: "Şirketler ve İş Ortakları İçin",
     title: "Birlikte daha fazlasını başarın.",

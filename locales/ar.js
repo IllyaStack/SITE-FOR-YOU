@@ -222,6 +222,15 @@ window.SFY_LOCALES["ar"] = {
     impressum: "بيانات قانونية",
     privacy: "الخصوصية"
   },
+  notfound: {
+    metaTitle: "404 — الصفحة غير موجودة | SITE FOR YOU.",
+    metaDesc: "هذه الصفحة غير موجودة أو تم نقلها.",
+    eyebrow: "خطأ 404",
+    title: "لا يوجد شيء هنا.",
+    desc: "هذه الصفحة غير موجودة أو تم نقلها.",
+    ctaHome: "العودة إلى الرئيسية",
+    ctaPartner: "للشركاء"
+  },
   teaser: {
     eyebrow: "للشركات والشركاء",
     title: "نحقق المزيد معاً.",

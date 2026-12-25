@@ -222,6 +222,15 @@ window.SFY_LOCALES["en"] = {
     impressum: "Legal Notice",
     privacy: "Privacy Policy"
   },
+  notfound: {
+    metaTitle: "404 — Page Not Found | SITE FOR YOU.",
+    metaDesc: "This page does not exist or has been moved.",
+    eyebrow: "ERROR 404",
+    title: "Nothing here.",
+    desc: "This page does not exist or has been moved.",
+    ctaHome: "Back to homepage",
+    ctaPartner: "For Partners"
+  },
   teaser: {
     eyebrow: "For Businesses & Partners",
     title: "Achieve more together.",
