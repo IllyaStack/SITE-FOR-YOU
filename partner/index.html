@@ -825,20 +825,29 @@
             <p class="err" id="p-website-err" role="alert"></p>
           </div>
 
-          <div class="field field--select">
-            <label for="p-model" data-i18n="partner.form.modelLabel">Art der Zusammenarbeit</label>
-            <div class="select-wrap">
-              <select id="p-model" name="Kooperationsmodell" required aria-describedby="p-model-err p-model-confirm">
-                <option value="" data-i18n="partner.form.modelPlaceholder">Bitte wählen</option>
-                <option value="referral" data-i18n="partner.form.optReferral">Empfehlungspartnerschaft</option>
-                <option value="project" data-i18n="partner.form.optProject">Projektpartnerschaft</option>
-                <option value="whitelabel" data-i18n="partner.form.optWhitelabel">White-Label-Entwicklung</option>
-                <option value="open" data-i18n="partner.form.optOpen">Noch offen</option>
-              </select>
+          <fieldset class="choice p-choice" id="p-model-group" aria-describedby="p-model-err p-model-confirm">
+            <legend data-i18n="partner.form.modelLabel">Art der Zusammenarbeit</legend>
+            <div class="choice__grid p-choice__grid">
+              <label class="rc">
+                <input type="radio" name="Kooperationsmodell" value="referral" required>
+                <span class="rc__body"><span class="rc__name" data-i18n="partner.form.optReferral">Empfehlungspartnerschaft</span></span>
+              </label>
+              <label class="rc">
+                <input type="radio" name="Kooperationsmodell" value="project">
+                <span class="rc__body"><span class="rc__name" data-i18n="partner.form.optProject">Projektpartnerschaft</span></span>
+              </label>
+              <label class="rc">
+                <input type="radio" name="Kooperationsmodell" value="whitelabel">
+                <span class="rc__body"><span class="rc__name" data-i18n="partner.form.optWhitelabel">White-Label-Entwicklung</span></span>
+              </label>
+              <label class="rc">
+                <input type="radio" name="Kooperationsmodell" value="open">
+                <span class="rc__body"><span class="rc__name" data-i18n="partner.form.optOpen">Noch offen</span></span>
+              </label>
             </div>
             <p class="model-confirm" id="p-model-confirm" aria-live="polite" hidden></p>
             <p class="err" id="p-model-err" role="alert"></p>
-          </div>
+          </fieldset>
 
           <div class="field">
             <label for="p-message" data-i18n="partner.form.messageLabel">Ihre Nachricht</label>

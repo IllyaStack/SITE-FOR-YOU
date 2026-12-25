@@ -126,7 +126,7 @@
   var reveals = $$(".reveal");
   var partnerForm = $("#partner-form");
   if (partnerForm) {
-    $$("#partner-form > .field, #partner-form > .p-calc-opt, #partner-form > .form__submit").forEach(function (el, idx) {
+    $$("#partner-form > fieldset, #partner-form > .field, #partner-form > .p-calc-opt, #partner-form > .form__submit").forEach(function (el, idx) {
       el.classList.add("seq-item");
       el.style.setProperty("--d", (idx * 45) + "ms");
     });
@@ -534,10 +534,27 @@
   })();
 
   /* ---------- 8. Model Selection CTAs -> Form Integration ---------- */
-  var modelSelect = $("#p-model");
+  var modelGroup = $("#p-model-group");
+  var modelRadios = $$('input[name="Kooperationsmodell"]', partnerForm);
+  var modelErrEl = $("#p-model-err");
   var modelConfirm = $("#p-model-confirm");
   var calcOptWrap = $("#p-calc-opt-wrap");
   var includeCalcInput = $("#p-include-calc");
+
+  function getSelectedModel() {
+    for (var i = 0; i < modelRadios.length; i++) {
+      if (modelRadios[i].checked) return modelRadios[i].value;
+    }
+    return "";
+  }
+
+  function clearModelError() {
+    if (modelGroup) modelGroup.classList.remove("is-invalid");
+    if (modelErrEl) {
+      modelErrEl.textContent = "";
+      modelErrEl.removeAttribute("data-err-key");
+    }
+  }
 
   function syncConditionalCalcOption(val) {
     var isReferral = val === "referral";
@@ -578,28 +595,30 @@
     modelConfirm.hidden = false;
   }
 
-  if (modelSelect) {
-    syncConditionalCalcOption(modelSelect.value);
-    modelSelect.addEventListener("change", function () {
-      showModelConfirmation(modelSelect.value);
-      var field = modelSelect.closest(".field");
-      if (field && field.classList.contains("is-invalid") && modelSelect.value) {
-        setFieldError(modelSelect, "");
-      }
+  function setSelectedModel(val) {
+    modelRadios.forEach(function (r) {
+      r.checked = (r.value === val);
     });
+    showModelConfirmation(val);
+    if (val) clearModelError();
   }
+
+  modelRadios.forEach(function (r) {
+    r.addEventListener("change", function () {
+      if (!r.checked) return;
+      showModelConfirmation(r.value);
+      clearModelError();
+    });
+  });
+
+  syncConditionalCalcOption(getSelectedModel());
 
   $$("[data-select-model]").forEach(function (cta) {
     cta.addEventListener("click", function (ev) {
       ev.preventDefault();
       var model = cta.getAttribute("data-select-model");
-      if (modelSelect && model) {
-        modelSelect.value = model;
-        showModelConfirmation(model);
-        var field = modelSelect.closest(".field");
-        if (field && field.classList.contains("is-invalid")) {
-          setFieldError(modelSelect, "");
-        }
+      if (model) {
+        setSelectedModel(model);
       }
       /* Avoid opening virtual keyboard on touch devices when scrolling from model CTAs */
       var finePtr = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
@@ -693,8 +712,16 @@
       bad(websiteInput, "partner.form.errUrlInvalid", "Bitte geben Sie eine gültige Website-Adresse ein.");
     } else setFieldError(websiteInput, "");
 
-    if (!modelSelect.value) bad(modelSelect, "partner.form.errModel", "Bitte wählen Sie eine Art der Zusammenarbeit aus.");
-    else setFieldError(modelSelect, "");
+    if (!getSelectedModel()) {
+      if (modelGroup) modelGroup.classList.add("is-invalid");
+      if (modelErrEl) {
+        modelErrEl.textContent = tr("partner.form.errModel", "Bitte wählen Sie eine Art der Zusammenarbeit aus.");
+        modelErrEl.setAttribute("data-err-key", "partner.form.errModel");
+      }
+      first = first || modelRadios[0];
+    } else {
+      clearModelError();
+    }
 
     if (!messageInput.value.trim()) bad(messageInput, "partner.form.errMessage", "Bitte schreiben Sie mir eine kurze Nachricht.");
     else setFieldError(messageInput, "");
@@ -785,10 +812,11 @@
       if (companyName) data.set("Unternehmen", companyName);
       data.set("email", emailInput.value.trim());
       if (websiteInput.value.trim()) data.set("Website", normalizeUrl(websiteInput.value));
-      data.set("Kooperationsmodell", modelSelect.value + " (" + getModelLabel(modelSelect.value) + ")");
+      var selectedModel = getSelectedModel();
+      data.set("Kooperationsmodell", selectedModel + " (" + getModelLabel(selectedModel) + ")");
       data.set("Nachricht", messageInput.value.trim());
 
-      if (modelSelect.value === "referral" && includeCalcInput && includeCalcInput.checked) {
+      if (selectedModel === "referral" && includeCalcInput && includeCalcInput.checked) {
         var calcVals = computeCalc();
         data.set(
           "Rechenbeispiel_Orientierung",
@@ -838,8 +866,9 @@
       syncCalcAttributes();
       updateCalculator(false, false);
       syncStickyMetrics();
-      if (modelSelect && modelSelect.value) {
-        showModelConfirmation(modelSelect.value);
+      var currentModel = getSelectedModel();
+      if (currentModel) {
+        showModelConfirmation(currentModel);
       }
       $$(".err[data-err-key]").forEach(function (errEl) {
         var k = errEl.getAttribute("data-err-key");
