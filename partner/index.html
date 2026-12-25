@@ -51,29 +51,29 @@
   </script>
 
   <script>document.documentElement.classList.add("js");window.SFY_ROOT="../";</script>
-  <link rel="stylesheet" href="../styles.css?v=20261225a">
-  <link rel="stylesheet" href="partner.css?v=20261225a">
-  <script src="../config.js?v=20261225a"></script>
-  <script src="../locales/de.js?v=20261225a" defer></script>
-  <script src="../locales/en.js?v=20261225a" defer></script>
-  <script src="../locales/uk.js?v=20261225a" defer></script>
-  <script src="../locales/tr.js?v=20261225a" defer></script>
-  <script src="../locales/it.js?v=20261225a" defer></script>
-  <script src="../locales/zh-Hans.js?v=20261225a" defer></script>
-  <script src="../locales/ar.js?v=20261225a" defer></script>
-  <script src="../i18n.js?v=20261225a" defer></script>
-  <script src="../effects.js?v=20261225a" defer></script>
-  <script src="partner.js?v=20261225a" defer></script>
+  <link rel="stylesheet" href="../styles.css?v=20261225b">
+  <link rel="stylesheet" href="partner.css?v=20261225b">
+  <script src="../config.js?v=20261225b"></script>
+  <script src="../locales/de.js?v=20261225b" defer></script>
+  <script src="../locales/en.js?v=20261225b" defer></script>
+  <script src="../locales/uk.js?v=20261225b" defer></script>
+  <script src="../locales/tr.js?v=20261225b" defer></script>
+  <script src="../locales/it.js?v=20261225b" defer></script>
+  <script src="../locales/zh-Hans.js?v=20261225b" defer></script>
+  <script src="../locales/ar.js?v=20261225b" defer></script>
+  <script src="../i18n.js?v=20261225b" defer></script>
+  <script src="../effects.js?v=20261225b" defer></script>
+  <script src="partner.js?v=20261225b" defer></script>
 </head>
 <body data-page="partner">
   <a class="skip" href="#modelle" data-i18n="partner.nav.skip">Zum Inhalt springen</a>
 
   <header class="header" id="header">
     <div class="wrap header__in">
-      <a class="logo" href="/" dir="ltr" aria-label="SITE FOR YOU. – zur Startseite" data-i18n-aria="nav.logoHomeAria">SITE FOR YOU.</a>
+      <a class="logo" href="/" data-route="home" dir="ltr" aria-label="SITE FOR YOU. – zur Startseite" data-i18n-aria="nav.logoHomeAria">SITE FOR YOU.</a>
       <nav class="header__nav" aria-label="Hauptnavigation" data-i18n-aria="nav.navAria">
-        <a href="/" data-i18n="nav.home">Startseite</a>
-        <a href="/partner/" aria-current="page" data-i18n="nav.partner">Für Partner</a>
+        <a href="/" data-route="home" data-i18n="nav.home">Startseite</a>
+        <a href="/partner/" data-route="partner" aria-current="page" data-i18n="nav.partner">Für Partner</a>
       </nav>
       <div class="header__actions">
         <div class="lang" id="lang-switcher" data-typo-skip="1">
@@ -99,8 +99,8 @@
 
   <nav class="mobile-nav" id="mobile-nav" aria-label="Hauptnavigation" data-i18n-aria="nav.navAria" hidden inert>
     <div class="mobile-nav__list">
-      <a class="mobile-nav__link" href="/" data-i18n="nav.home">Startseite</a>
-      <a class="mobile-nav__link" href="/partner/" aria-current="page" data-i18n="nav.partner">Für Partner</a>
+      <a class="mobile-nav__link" href="/" data-route="home" data-i18n="nav.home">Startseite</a>
+      <a class="mobile-nav__link" href="/partner/" data-route="partner" aria-current="page" data-i18n="nav.partner">Für Partner</a>
       <a class="btn btn--light btn--block mobile-nav__cta" href="#partner-kontakt" data-i18n="nav.contact">Kontakt</a>
     </div>
   </nav>
@@ -115,8 +115,8 @@
         <div class="p-hero__content">
           <p class="p-eyebrow" data-i18n="partner.hero.eyebrow">PARTNERSCHAFTEN</p>
           <h1 id="p-hero-title" class="p-hero__title">
-            <span class="p-hero__line" data-i18n="partner.hero.titleLine1">Sie empfehlen.</span>
-            <span class="p-hero__line" data-i18n="partner.hero.titleLine2">Ich entwickle.</span>
+            <span class="p-hero__line-mask"><span class="p-hero__line" data-i18n="partner.hero.titleLine1">Sie empfehlen.</span></span>
+            <span class="p-hero__line-mask"><span class="p-hero__line" data-i18n="partner.hero.titleLine2">Ich entwickle.</span></span>
           </h1>
           <p class="p-hero__sub" data-i18n="partner.hero.subtitle">Erweitern Sie Ihr Angebot um professionelle Webentwicklung. Ich übernehme die Umsetzung – von der ersten Beratung bis zur laufenden Betreuung.</p>
           <div class="p-hero__actions">
@@ -124,9 +124,9 @@
             <a class="btn btn--outline-inv btn--large" href="#ablauf" data-scroll-target="#ablauf" data-i18n="partner.hero.ctaSecondary">So funktioniert's</a>
           </div>
           <ul class="p-hero__benefits">
-            <li><span class="p-hero__dot" aria-hidden="true"></span><span data-i18n="partner.hero.b1">Keine Mindestanzahl an Empfehlungen</span></li>
-            <li><span class="p-hero__dot" aria-hidden="true"></span><span data-i18n="partner.hero.b2">Individuelle Provisionsvereinbarung</span></li>
-            <li><span class="p-hero__dot" aria-hidden="true"></span><span data-i18n="partner.hero.b3">Persönlicher Ansprechpartner</span></li>
+            <li><span class="p-hero__dot" aria-hidden="true"></span><span data-i18n="partner.hero.b1">Keine Mindestanzahl</span></li>
+            <li><span class="p-hero__dot" aria-hidden="true"></span><span data-i18n="partner.hero.b2">Flexible Provision</span></li>
+            <li><span class="p-hero__dot" aria-hidden="true"></span><span data-i18n="partner.hero.b3">Direkter Kontakt</span></li>
           </ul>
         </div>
 
@@ -192,7 +192,7 @@
       <div class="wrap">
         <div class="section__head reveal">
           <div class="section__head-in">
-            <h2 id="models-title" data-typo="words" data-i18n="partner.models.title">Drei Möglichkeiten der Zusammenarbeit.</h2>
+            <h2 id="models-title" data-typo="words" data-i18n="partner.models.title">Drei Modelle. Eine Partnerschaft.</h2>
             <p data-i18n="partner.models.subtitle">Je nach Projekt, Kundenbeziehung und Bedarf finden wir das passende Modell für unsere Zusammenarbeit.</p>
           </div>
         </div>
@@ -264,7 +264,7 @@
       <div class="wrap">
         <div class="section__head reveal">
           <div class="section__head-in">
-            <h2 id="process-title" data-typo="words" data-i18n="partner.process.title">So einfach funktioniert's.</h2>
+            <h2 id="process-title" data-typo="words" data-i18n="partner.process.title">So funktioniert's.</h2>
             <p data-i18n="partner.process.subtitle">Der folgende Ablauf beschreibt die klassische Empfehlungspartnerschaft in vier klaren Schritten.</p>
           </div>
         </div>
@@ -492,57 +492,39 @@
       <div class="wrap">
         <div class="section__head reveal">
           <div class="section__head-in">
-            <h2 id="examples-title" data-typo="words" data-i18n="partner.examples.title">Wie eine Zusammenarbeit aussehen kann.</h2>
+            <h2 id="examples-title" data-typo="words" data-i18n="partner.examples.title">Partnerschaft in der Praxis.</h2>
             <p data-i18n="partner.examples.subtitle">Drei beispielhafte Situationen aus unterschiedlichen Branchen zeigen, wie sich unsere Leistungen ergänzen können.</p>
           </div>
         </div>
 
         <div class="scenarios">
-          <article class="scenario reveal">
-            <div class="scenario__preview scenario__preview--concept">
-              <div class="concept-ui" aria-hidden="true">
-                <div class="concept-ui__bar">
-                  <span></span><span></span><span></span>
-                </div>
-                <div class="concept-ui__body">
-                  <div class="concept-ui__head">
-                    <strong data-i18n="partner.examples.s1MockTitle">Bistro am Eck</strong>
-                    <span data-i18n="partner.examples.s1MockSub">Saisonale Küche · Wien</span>
-                  </div>
-                  <div class="concept-ui__cards">
-                    <div class="concept-ui__card">
-                      <span class="concept-ui__tag" data-i18n="partner.examples.s1MockMenu">Digitale Speisekarte</span>
-                      <div class="concept-ui__lines">
-                        <span></span><span></span><span></span>
-                      </div>
-                    </div>
-                    <div class="concept-ui__card concept-ui__card--dark">
-                      <span class="concept-ui__tag" data-i18n="partner.examples.s1MockReserve">Tisch anfragen</span>
-                      <div class="concept-ui__btn"></div>
-                    </div>
-                  </div>
-                </div>
-              </div>
+          <article class="scenario reveal" data-partner-project="h11">
+            <div class="scenario__preview">
+              <img src="../assets/portfolio/h11.webp" srcset="../assets/portfolio/h11-720.webp 720w, ../assets/portfolio/h11.webp 1440w" sizes="(min-width: 900px) 520px, 100vw" width="1440" height="900" alt="Vorschau des Website-Demokonzepts H11 Neubau" data-i18n-alt="partner.examples.s1Alt" loading="lazy" decoding="async">
               <span class="scenario__badge" data-i18n="partner.examples.badgeDemo">Demokonzept</span>
             </div>
             <div class="scenario__body">
-              <span class="scenario__eyebrow" data-i18n="partner.examples.badgeScenario">Beispielszenario</span>
-              <h3 data-i18n="partner.examples.s1Title">Ein Restaurant eröffnet.</h3>
-              <p class="scenario__desc" data-i18n="partner.examples.s1Desc">Ein Gastronom eröffnet ein neues Restaurant. Sein IT-Dienstleister übernimmt Netzwerk, Kassensystem und technische Ausstattung. Durch seine Empfehlung entsteht zusätzlich eine Website mit digitaler Speisekarte und Reservierungsanfrage.</p>
+              <span class="scenario__eyebrow" data-i18n="partner.examples.s1Eyebrow">Gastronomie · Beispielszenario</span>
+              <h3 data-i18n="partner.examples.s1Title">H11 Neubau.</h3>
+              <p class="scenario__desc" data-i18n="partner.examples.s1Desc">Ein Restaurant braucht neben einer funktionierenden technischen Infrastruktur auch einen überzeugenden digitalen Auftritt. Das Website-Konzept für H11 Neubau zeigt, wie sich Gastronomie, Gestaltung und digitale Kundenkommunikation verbinden lassen.</p>
               <dl class="scenario__roles">
                 <div>
                   <dt data-i18n="partner.examples.rolePartnerLabel">Partner</dt>
-                  <dd data-i18n="partner.examples.s1Partner">IT-Infrastruktur und Kassensystem</dd>
+                  <dd data-i18n="partner.examples.s1Partner">Kassensystem, Netzwerk und technische Ausstattung</dd>
                 </div>
                 <div>
                   <dt data-i18n="partner.examples.roleStudioLabel">Site For You</dt>
-                  <dd data-i18n="partner.examples.s1Studio">Website, digitale Speisekarte und Reservierungsanfrage</dd>
+                  <dd data-i18n="partner.examples.s1Studio">Konzeption, Webdesign und technische Umsetzung</dd>
                 </div>
                 <div>
                   <dt data-i18n="partner.examples.roleCustomerLabel">Kunde</dt>
-                  <dd data-i18n="partner.examples.s1Customer">Ein abgestimmter digitaler Auftritt zur Eröffnung</dd>
+                  <dd data-i18n="partner.examples.s1Customer">Ein professioneller digitaler Auftritt für das Restaurant</dd>
                 </div>
               </dl>
+              <a class="btn btn--outline" href="https://illyastack.github.io/H11-demo/" target="_blank" rel="noopener noreferrer" data-project-link="h11" aria-label="H11 Neubau – Demokonzept in neuem Tab öffnen" data-i18n-aria="partner.examples.s1Aria">
+                <span data-i18n="partner.examples.ctaDemo">Demokonzept ansehen</span>
+                <span aria-hidden="true">↗</span>
+              </a>
             </div>
           </article>
 
@@ -552,8 +534,8 @@
               <span class="scenario__badge" data-i18n="partner.examples.badgeDemo">Demokonzept</span>
             </div>
             <div class="scenario__body">
-              <span class="scenario__eyebrow" data-i18n="partner.examples.badgeScenario">Beispielszenario</span>
-              <h3 data-i18n="partner.examples.s2Title">Ein Handwerksbetrieb wächst.</h3>
+              <span class="scenario__eyebrow" data-i18n="partner.examples.s2Eyebrow">Handwerk · Beispielszenario</span>
+              <h3 data-i18n="partner.examples.s2Title">KANTE &amp; KALK.</h3>
               <p class="scenario__desc" data-i18n="partner.examples.s2Desc">Ein Malerbetrieb beauftragt einen Grafikdesigner mit einem neuen Erscheinungsbild. Gemeinsam entsteht daraus eine moderne Website mit Projektgalerie und Angebotsanfrage.</p>
               <dl class="scenario__roles">
                 <div>
@@ -582,8 +564,8 @@
               <span class="scenario__badge" data-i18n="partner.examples.badgeDemo">Demokonzept</span>
             </div>
             <div class="scenario__body">
-              <span class="scenario__eyebrow" data-i18n="partner.examples.badgeScenario">Beispielszenario</span>
-              <h3 data-i18n="partner.examples.s3Title">Eine Immobilienagentur digitalisiert sich.</h3>
+              <span class="scenario__eyebrow" data-i18n="partner.examples.s3Eyebrow">Immobilien · Beispielszenario</span>
+              <h3 data-i18n="partner.examples.s3Title">HOF &amp; HÖHE.</h3>
               <p class="scenario__desc" data-i18n="partner.examples.s3Desc">Eine Immobilienagentur möchte ihre verfügbaren Wohnungen übersichtlicher präsentieren. Gemeinsam entwickeln wir eine Plattform mit Suchfiltern, Kostenübersicht und digitaler Kontaktaufnahme.</p>
               <dl class="scenario__roles">
                 <div>
@@ -811,7 +793,7 @@
       <div class="wrap contact__in" id="contact-wrap">
         <div class="contact__intro reveal">
           <div class="contact__sticky" id="contact-sticky">
-            <h2 id="p-contact-title" data-typo="words" data-i18n="partner.form.title">Lassen Sie uns zusammenarbeiten.</h2>
+            <h2 id="p-contact-title" data-typo="words" data-i18n="partner.form.title">Werden wir Partner.</h2>
             <p data-i18n="partner.form.subtitle">Ein kurzes Gespräch genügt, um herauszufinden, wie wir uns gegenseitig unterstützen können.</p>
             <p class="contact__fallback" id="p-mail-fallback" hidden>
               <span data-i18n="partner.form.mailFallbackPrefix">Lieber per E-Mail?</span> <a id="p-mail-link" href="#" dir="ltr"></a>
@@ -853,9 +835,6 @@
                 <option value="whitelabel" data-i18n="partner.form.optWhitelabel">White-Label-Entwicklung</option>
                 <option value="open" data-i18n="partner.form.optOpen">Noch offen</option>
               </select>
-              <svg class="select-wrap__chev" width="12" height="8" viewBox="0 0 12 8" fill="none" aria-hidden="true">
-                <path d="M1 1.5L6 6.5L11 1.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
             </div>
             <p class="model-confirm" id="p-model-confirm" aria-live="polite" hidden></p>
             <p class="err" id="p-model-err" role="alert"></p>
@@ -886,9 +865,7 @@
           <div class="form__submit">
             <p class="form__hint" data-i18n="partner.form.thirdPartyNote">Bitte senden Sie über dieses Formular noch keine personenbezogenen Daten Ihrer Kunden.</p>
             <p class="form__privacy">
-              <span data-i18n="partner.form.privacyPrefix">Ich verwende Ihre Angaben ausschließlich zur Bearbeitung Ihrer Anfrage. Weitere Informationen finden Sie in der </span>
-              <a href="/datenschutz.html" data-i18n="partner.form.privacyLink">Datenschutzerklärung</a>
-              <span data-i18n="partner.form.privacySuffix">.</span>
+              <span data-i18n="partner.form.privacyPrefix">Ich verwende Ihre Angaben ausschließlich zur Bearbeitung Ihrer Anfrage. Weitere Informationen finden Sie in der </span><a href="/datenschutz.html" data-route="privacy" data-i18n="partner.form.privacyLink">Datenschutzerklärung</a><span data-i18n="partner.form.privacySuffix">.</span>
             </p>
             <button class="btn btn--dark btn--block btn--large" type="submit" id="p-submit">
               <span class="btn__label" data-i18n="partner.form.submit">Unverbindlich Kontakt aufnehmen</span>
@@ -904,9 +881,9 @@
     <div class="wrap footer__in">
       <p dir="ltr">© SITE FOR YOU.</p>
       <nav aria-label="Rechtliches" data-i18n-aria="footer.legalNavAria">
-        <a href="/partner/" aria-current="page" data-i18n="footer.partner">Für Partner</a>
-        <a href="/impressum.html" data-i18n="footer.impressum">Impressum</a>
-        <a href="/datenschutz.html" data-i18n="footer.privacy">Datenschutz</a>
+        <a href="/partner/" data-route="partner" aria-current="page" data-i18n="footer.partner">Für Partner</a>
+        <a href="/impressum.html" data-route="impressum" data-i18n="footer.impressum">Impressum</a>
+        <a href="/datenschutz.html" data-route="privacy" data-i18n="footer.privacy">Datenschutz</a>
       </nav>
     </div>
   </footer>

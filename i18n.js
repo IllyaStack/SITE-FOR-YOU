@@ -281,6 +281,39 @@
     return basePath;
   }
 
+  var INITIAL_BASE_PATH = getBasePath();
+
+  function getRootPrefix() {
+    if (typeof window.SFY_ROOT === "string") return window.SFY_ROOT;
+    var p = window.location.pathname || "";
+    if (/\/(partner|en|uk|tr|it|zh|ar)(\/(index\.html)?)?$/i.test(p)) return "../";
+    return "";
+  }
+
+  function normalizeRouteLinks() {
+    var isFile = window.location.protocol === "file:";
+    var pageType = document.body.getAttribute("data-page") || "home";
+    var prefix = isFile ? getRootPrefix() : INITIAL_BASE_PATH;
+
+    var routes = {
+      "home": isFile ? (prefix + "index.html") : prefix,
+      "partner": isFile ? (prefix + "partner/index.html") : (prefix + "partner/"),
+      "impressum": prefix + "impressum.html",
+      "privacy": prefix + "datenschutz.html",
+      "home-contact": isFile
+        ? (pageType === "home" ? "#kontakt" : (prefix + "index.html#kontakt"))
+        : (pageType === "home" ? "#kontakt" : (prefix + "#kontakt"))
+    };
+
+    var links = document.querySelectorAll("a[data-route]");
+    for (var i = 0; i < links.length; i++) {
+      var r = links[i].getAttribute("data-route");
+      if (routes[r]) {
+        links[i].setAttribute("href", routes[r]);
+      }
+    }
+  }
+
   function normalizeSubpathAssets(basePath) {
     if (window.location.protocol === "file:") return;
     var fav = document.querySelector('link[rel="icon"]');
@@ -565,6 +598,7 @@
 
   initSwitcher();
   initMobileNav();
+  normalizeRouteLinks();
   /* Beim ersten Laden Sprache anwenden; URL nur aktualisieren, falls explizit per Saved Preference gewechselt */
   setLanguage(currentLang, { persist: !!detectRouteLang() || !!getSavedLang(), updateUrl: true });
 })();

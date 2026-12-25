@@ -135,13 +135,28 @@
   if ("IntersectionObserver" in window && !reduceMotion) {
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
-        if (e.isIntersecting || e.intersectionRatio >= 0.08) {
+        if (e.isIntersecting) {
           e.target.classList.add("is-in");
+        } else if (!e.target.contains(document.activeElement)) {
+          e.target.classList.remove("is-in");
         }
       });
-    }, { threshold: [0, 0.08], rootMargin: "0px 0px -30px 0px" });
+    }, { threshold: 0, rootMargin: "0px" });
     reveals.forEach(function (el) { io.observe(el); });
     if (partnerForm) io.observe(partnerForm);
+
+    if (hero) {
+      new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (!e.isIntersecting) {
+            hero.classList.add("is-reset");
+          } else if (hero.classList.contains("is-reset")) {
+            void hero.offsetWidth;
+            hero.classList.remove("is-reset");
+          }
+        });
+      }, { threshold: 0 }).observe(hero);
+    }
   } else {
     reveals.forEach(function (el) { el.classList.add("is-in"); });
     if (partnerForm) partnerForm.classList.add("is-in");
