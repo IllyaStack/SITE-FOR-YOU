@@ -276,7 +276,10 @@
     var basePath = path
       .replace(/\/(en|uk|tr|it|zh|ar)(\/(index\.html)?)?$/i, "/")
       .replace(/\/partner(\/(index\.html)?)?$/i, "/")
-      .replace(/\/(index|impressum|datenschutz)\.html$/i, "/");
+      .replace(
+        /\/(?:index\.html|(?:impressum|datenschutz)(?:\.html)?\/?)$/i,
+        "/"
+    );
     if (basePath.slice(-1) !== "/") basePath += "/";
     return basePath;
   }
