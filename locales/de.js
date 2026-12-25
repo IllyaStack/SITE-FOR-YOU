@@ -230,18 +230,19 @@ window.SFY_LOCALES["de"] = {
   },
   partner: {
     meta: {
-      title: "Partnerschaft für Webentwicklung in Wien & Mödling | Site For You",
-      description: "Werden Sie Partner von Site For You. Individuelle Webentwicklung, faire Vermittlungsmodelle und White-Label-Lösungen für Unternehmen und Agenturen in Wien und Niederösterreich.",
-      ogTitle: "Partnerschaft für Webentwicklung in Wien & Mödling | Site For You",
-      ogDescription: "Individuelle Webentwicklung, faire Vermittlungsmodelle und White-Label-Lösungen für Unternehmen und Agenturen in Wien und Niederösterreich."
+      title: "Webentwicklung für Partner in Wien | Site For You",
+      description: "Ihr Partner für Webentwicklung in Wien. Flexible Zusammenarbeit, individuelle Vermittlungsprovisionen und White-Label-Entwicklung für Agenturen und Unternehmen.",
+      ogTitle: "Webentwicklung für Partner in Wien | Site For You",
+      ogDescription: "Ihr Partner für Webentwicklung in Wien. Flexible Zusammenarbeit, individuelle Vermittlungsprovisionen und White-Label-Entwicklung für Agenturen und Unternehmen."
     },
     nav: {
       skip: "Zum Inhalt springen"
     },
     hero: {
       eyebrow: "PARTNERSCHAFTEN",
-      title: "Gemeinsam mehr möglich machen.",
-      subtitle: "Ihre Kunden brauchen eine Website? Ich übernehme die Umsetzung. Sie erweitern Ihr Angebot und profitieren von einer erfolgreichen Vermittlung.",
+      titleLine1: "Sie empfehlen.",
+      titleLine2: "Ich entwickle.",
+      subtitle: "Erweitern Sie Ihr Angebot um professionelle Webentwicklung. Ich übernehme die Umsetzung – von der ersten Beratung bis zur laufenden Betreuung.",
       ctaPrimary: "Partner werden",
       ctaSecondary: "So funktioniert's",
       b1: "Keine Mindestanzahl an Empfehlungen",
@@ -251,14 +252,14 @@ window.SFY_LOCALES["de"] = {
       nodePartner: "Ihr Unternehmen",
       nodePartnerSub: "IT · Agentur · Beratung",
       nodeStudio: "Site For You",
-      nodeStudioSub: "Webentwicklung · Mödling",
+      nodeStudioSub: "Webentwicklung · Wien",
       nodeClient: "Gemeinsamer Kunde",
-      nodeClientSub: "KMU · Wien & NÖ",
+      nodeClientSub: "Unternehmen · Wien",
       edgeReferral: "Empfehlung",
       edgeDev: "Webentwicklung",
       edgeCollab: "Zusammenarbeit",
       edgePayout: "Vergütung",
-      hintDefault: "Bewegen Sie den Zeiger über einen Knoten, um die Rollen in der Zusammenarbeit zu sehen.",
+      hintDefault: "Wählen Sie eine Rolle aus, um mehr über die Zusammenarbeit zu erfahren.",
       hintPartner: "Sie empfehlen passende Kundenanfragen oder arbeiten im Projekt mit mir zusammen.",
       hintStudio: "Ich übernehme Beratung, Konzeption, Webentwicklung und technische Umsetzung.",
       hintClient: "Ihr Kunde erhält eine maßgeschneiderte Website aus einer abgestimmten Hand."
@@ -284,7 +285,7 @@ window.SFY_LOCALES["de"] = {
     models: {
       title: "Drei Möglichkeiten der Zusammenarbeit.",
       subtitle: "Je nach Projekt, Kundenbeziehung und Bedarf finden wir das passende Modell für unsere Zusammenarbeit.",
-      recommendedBadge: "Häufigster Einstieg",
+      recommendedBadge: "Empfohlener Einstieg",
       m1Num: "01",
       m1Title: "Empfehlungspartnerschaft",
       m1Sub: "Für Unternehmen mit einem bestehenden Kundennetzwerk.",
@@ -345,6 +346,8 @@ window.SFY_LOCALES["de"] = {
       resPerProject: "Provision pro Projekt",
       resMonthly: "Mögliche monatliche Provision",
       resAnnual: "Hochrechnung pro Jahr",
+      perMonthSuffix: "/ Monat",
+      perYearSuffix: "/ Jahr",
       barLabel: "Verhältnis zwischen Beispiel-Provision und Projektwert",
       barPartner: "Beispielhafte Provision",
       barProject: "Übriger Projektwert",
@@ -398,7 +401,7 @@ window.SFY_LOCALES["de"] = {
       w3Desc: "Leistungsumfang, Verantwortlichkeiten und Vergütung werden vor Projektbeginn gemeinsam festgelegt.",
       w4Num: "04",
       w4Title: "Regionale Nähe",
-      w4Desc: "Persönlicher Ansprechpartner aus Mödling für Unternehmen in Wien und Niederösterreich.",
+      w4Desc: "Persönlicher Ansprechpartner für Unternehmen in Wien.",
       w5Num: "05",
       w5Title: "Langfristige Betreuung",
       w5Desc: "Auch nach der Veröffentlichung kann die Website technisch betreut und weiterentwickelt werden.",
@@ -427,7 +430,7 @@ window.SFY_LOCALES["de"] = {
       q9: "Kann ich zunächst ein einzelnes Projekt vermitteln?",
       a9: "Ja. Eine Zusammenarbeit kann jederzeit mit einer einzelnen Empfehlung oder einem gemeinsamen Projekt beginnen.",
       q10: "In welchen Regionen ist eine Zusammenarbeit möglich?",
-      a10: "Mein Schwerpunkt liegt auf Wien und Niederösterreich. Eine digitale Zusammenarbeit ist nach Absprache auch darüber hinaus möglich."
+      a10: "Mein Schwerpunkt liegt auf Wien. Eine Zusammenarbeit ist auch österreichweit möglich."
     },
     form: {
       title: "Lassen Sie uns zusammenarbeiten.",
@@ -467,7 +470,8 @@ window.SFY_LOCALES["de"] = {
       statusUnconfiguredTitle: "Senden derzeit nicht möglich.",
       statusUnconfiguredText: "Das Formular ist noch nicht eingerichtet.",
       statusNoCryptoTitle: "Senden nicht möglich.",
-      statusNoCryptoText: "Ihr Browser unterstützt die Erstellung der Referenznummer nicht. Bitte nutzen Sie einen aktuellen Browser."
+      statusNoCryptoText: "Ihr Browser unterstützt die Erstellung der Referenznummer nicht. Bitte nutzen Sie einen aktuellen Browser.",
+      directMail: " Sie können mir auch direkt schreiben: "
     }
   },
   legal: {

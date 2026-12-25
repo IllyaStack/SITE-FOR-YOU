@@ -230,18 +230,19 @@ window.SFY_LOCALES["zh-Hans"] = {
   },
   partner: {
     meta: {
-      title: "维也纳与默德林网页开发合作伙伴计划 | Site For You",
-      description: "成为 Site For You 的合作伙伴。面向维也纳及下奥地利州企业与机构的定制网页开发、透明推荐佣金与白标开发方案。",
-      ogTitle: "维也纳与默德林网页开发合作伙伴计划 | Site For You",
-      ogDescription: "面向维也纳及下奥地利州企业与机构的定制网页开发、透明推荐佣金与白标开发方案。"
+      title: "维也纳网页开发合作伙伴 | Site For You",
+      description: "您在维也纳的网页开发合作伙伴。为代理机构与企业提供灵活合作、个性化推荐佣金以及白标开发支持。",
+      ogTitle: "维也纳网页开发合作伙伴 | Site For You",
+      ogDescription: "您在维也纳的网页开发合作伙伴。为代理机构与企业提供灵活合作、个性化推荐佣金以及白标开发支持。"
     },
     nav: {
       skip: "跳转到主要内容"
     },
     hero: {
       eyebrow: "合作伙伴计划",
-      title: "携手成就更多可能。",
-      subtitle: "您的客户需要网站？我来负责技术实现。您借此拓展服务范围，并从每次成功推荐中获得收益。",
+      titleLine1: "您来推荐。",
+      titleLine2: "我来开发。",
+      subtitle: "为您的服务增添专业网页开发。从前期咨询到持续维护，全流程由我负责落地。",
       ctaPrimary: "成为合作伙伴",
       ctaSecondary: "了解合作流程",
       b1: "无最低推荐数量要求",
@@ -251,14 +252,14 @@ window.SFY_LOCALES["zh-Hans"] = {
       nodePartner: "贵公司",
       nodePartnerSub: "IT · 代理机构 · 顾问",
       nodeStudio: "Site For You",
-      nodeStudioSub: "网页开发 · 默德林",
+      nodeStudioSub: "网页开发 · 维也纳",
       nodeClient: "共同客户",
-      nodeClientSub: "中小企业 · 维也纳及下奥地利",
+      nodeClientSub: "企业客户 · 维也纳",
       edgeReferral: "客户推荐",
       edgeDev: "网页开发",
       edgeCollab: "协同合作",
       edgePayout: "合作佣金",
-      hintDefault: "将鼠标悬停或点击节点，查看合作中各方的职责。",
+      hintDefault: "请选择一个角色，了解双方如何协同合作。",
       hintPartner: "您推荐合适的客户需求，或在联合项目中与我协同配合。",
       hintStudio: "我负责项目咨询、方案策划、网页开发及技术落地。",
       hintClient: "您的客户将获得由双方默契配合打造的定制网站。"
@@ -284,7 +285,7 @@ window.SFY_LOCALES["zh-Hans"] = {
     models: {
       title: "三种合作模式。",
       subtitle: "根据项目特点、客户关系与实际需求，我们共同选择最合适的合作方式。",
-      recommendedBadge: "最常选择的起点",
+      recommendedBadge: "推荐起点",
       m1Num: "01",
       m1Title: "推荐合作模式",
       m1Sub: "适合拥有稳定客户网络的企业。",
@@ -345,6 +346,8 @@ window.SFY_LOCALES["zh-Hans"] = {
       resPerProject: "单个项目佣金",
       resMonthly: "预估月度佣金",
       resAnnual: "年度推算总额",
+      perMonthSuffix: "/ 月",
+      perYearSuffix: "/ 年",
       barLabel: "示例佣金与项目总金额的比例分布",
       barPartner: "示例佣金",
       barProject: "剩余项目金额",
@@ -398,7 +401,7 @@ window.SFY_LOCALES["zh-Hans"] = {
       w3Desc: "服务范围、权责划分与报酬方式均在项目启动前共同明确。",
       w4Num: "04",
       w4Title: "本地贴近",
-      w4Desc: "扎根默德林，为维也纳及下奥地利州企业提供面对面贴心支持。",
+      w4Desc: "面向维也纳企业的专属直接联系人。",
       w5Num: "05",
       w5Title: "长期维护",
       w5Desc: "网站上线后同样可获得持续的技术维护与功能迭代支持。",
@@ -427,7 +430,7 @@ window.SFY_LOCALES["zh-Hans"] = {
       q9: "我可以先从推荐单个项目开始吗？",
       a9: "可以。合作随时可以从单次推荐或一个共同项目开始。",
       q10: "合作覆盖哪些地区？",
-      a10: "我的服务重心在维也纳及下奥地利州。经双方协商，也可以远程开展跨区域数字化合作。"
+      a10: "我的服务重心在维也纳，同时也支持全奥地利范围的合作。"
     },
     form: {
       title: "期待与您携手合作。",
@@ -467,7 +470,8 @@ window.SFY_LOCALES["zh-Hans"] = {
       statusUnconfiguredTitle: "暂时无法发送。",
       statusUnconfiguredText: "表单尚未配置完成。",
       statusNoCryptoTitle: "无法发送。",
-      statusNoCryptoText: "您的浏览器不支持生成参考编号，请使用现代浏览器。"
+      statusNoCryptoText: "您的浏览器不支持生成参考编号，请使用现代浏览器。",
+      directMail: " 您也可以直接给我发送邮件："
     }
   },
   legal: {

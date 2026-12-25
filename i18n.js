@@ -77,7 +77,7 @@
     return missingKeys;
   }
 
-  function resolveKey(lang, keyPath) {
+  function resolveKey(lang, keyPath, fallback) {
     var parts = String(keyPath).split(".");
     function lookup(dict) {
       var cur = dict;
@@ -95,13 +95,18 @@
       }
       res = lookup(locales["de"]);
     }
-    return res !== undefined ? res : keyPath;
+    if (res !== undefined) return res;
+    if (window.console && console.warn) {
+      console.warn("[SITE FOR YOU. i18n] Fehlender Schlüssel auch in DE:", keyPath);
+    }
+    return fallback !== undefined ? fallback : null;
   }
 
   var currentLang = "de";
 
-  function t(keyPath, vars) {
-    var str = resolveKey(currentLang, keyPath);
+  function t(keyPath, vars, fallback) {
+    var str = resolveKey(currentLang, keyPath, fallback);
+    if (str === null || str === undefined) return fallback !== undefined ? fallback : "";
     if (vars && typeof str === "string") {
       Object.keys(vars).forEach(function (k) {
         str = str.replace(new RegExp("\\{" + k + "\\}", "g"), vars[k]);
@@ -200,8 +205,11 @@
     var nodes = document.querySelectorAll("[data-i18n]");
     for (var i = 0; i < nodes.length; i++) {
       var el = nodes[i];
+      if (!el.hasAttribute("data-i18n-fallback")) {
+        el.setAttribute("data-i18n-fallback", el.textContent);
+      }
       var key = el.getAttribute("data-i18n");
-      var val = t(key);
+      var val = t(key, null, el.getAttribute("data-i18n-fallback"));
       el.setAttribute("data-raw-text", val);
       el.textContent = val;
     }
@@ -209,8 +217,11 @@
     var htmlNodes = document.querySelectorAll("[data-i18n-html]");
     for (var h = 0; h < htmlNodes.length; h++) {
       var hEl = htmlNodes[h];
+      if (!hEl.hasAttribute("data-i18n-html-fallback")) {
+        hEl.setAttribute("data-i18n-html-fallback", hEl.innerHTML);
+      }
       var hKey = hEl.getAttribute("data-i18n-html");
-      var hVal = t(hKey);
+      var hVal = t(hKey, null, hEl.getAttribute("data-i18n-html-fallback"));
       hEl.innerHTML = hVal;
       hEl.hidden = !hVal;
     }
@@ -218,19 +229,28 @@
     var ariaNodes = document.querySelectorAll("[data-i18n-aria]");
     for (var a = 0; a < ariaNodes.length; a++) {
       var aEl = ariaNodes[a];
-      aEl.setAttribute("aria-label", t(aEl.getAttribute("data-i18n-aria")));
+      if (!aEl.hasAttribute("data-i18n-aria-fallback")) {
+        aEl.setAttribute("data-i18n-aria-fallback", aEl.getAttribute("aria-label") || "");
+      }
+      aEl.setAttribute("aria-label", t(aEl.getAttribute("data-i18n-aria"), null, aEl.getAttribute("data-i18n-aria-fallback")));
     }
 
     var altNodes = document.querySelectorAll("[data-i18n-alt]");
     for (var m = 0; m < altNodes.length; m++) {
       var mEl = altNodes[m];
-      mEl.setAttribute("alt", t(mEl.getAttribute("data-i18n-alt")));
+      if (!mEl.hasAttribute("data-i18n-alt-fallback")) {
+        mEl.setAttribute("data-i18n-alt-fallback", mEl.getAttribute("alt") || "");
+      }
+      mEl.setAttribute("alt", t(mEl.getAttribute("data-i18n-alt"), null, mEl.getAttribute("data-i18n-alt-fallback")));
     }
 
     var phNodes = document.querySelectorAll("[data-i18n-placeholder]");
     for (var p = 0; p < phNodes.length; p++) {
       var pEl = phNodes[p];
-      pEl.setAttribute("placeholder", t(pEl.getAttribute("data-i18n-placeholder")));
+      if (!pEl.hasAttribute("data-i18n-ph-fallback")) {
+        pEl.setAttribute("data-i18n-ph-fallback", pEl.getAttribute("placeholder") || "");
+      }
+      pEl.setAttribute("placeholder", t(pEl.getAttribute("data-i18n-placeholder"), null, pEl.getAttribute("data-i18n-ph-fallback")));
     }
   }
 
@@ -254,8 +274,8 @@
   function getBasePath() {
     var path = window.location.pathname || "/";
     var basePath = path
-      .replace(/\/(en|uk|tr|it|zh|ar)\/(index\.html)?$/i, "/")
-      .replace(/\/partner\/(index\.html)?$/i, "/")
+      .replace(/\/(en|uk|tr|it|zh|ar)(\/(index\.html)?)?$/i, "/")
+      .replace(/\/partner(\/(index\.html)?)?$/i, "/")
       .replace(/\/(index|impressum|datenschutz)\.html$/i, "/");
     if (basePath.slice(-1) !== "/") basePath += "/";
     return basePath;

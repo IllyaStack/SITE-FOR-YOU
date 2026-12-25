@@ -9,17 +9,17 @@
   var pCfg = cfg.partnership || {};
   var calcCfg = pCfg.calculator || {
     minProjectValue: 300,
-    maxProjectValue: 10000,
+    maxProjectValue: 5000,
     stepProjectValue: 50,
     defaultProjectValue: 1000,
-    minCommission: 1,
-    maxCommission: 25,
+    minCommission: 5,
+    maxCommission: 20,
     stepCommission: 1,
     defaultCommission: 10,
     minProjects: 1,
-    maxProjects: 10,
+    maxProjects: 5,
     stepProjects: 1,
-    defaultProjects: 2
+    defaultProjects: 1
   };
   var formCfg = pCfg.form || {
     identifier: "partnership-inquiry",
@@ -271,10 +271,15 @@
     }
   }
 
-  function clampNumber(val, min, max, fallback) {
-    var num = Number(val);
+  function normalizeStepValue(raw, min, max, step, fallback) {
+    var num = typeof raw === "number" ? raw : parseFloat(String(raw).replace(",", "."));
     if (!Number.isFinite(num)) return fallback;
-    return Math.min(max, Math.max(min, num));
+    var clamped = Math.min(max, Math.max(min, num));
+    var steps = Math.round((clamped - min) / step);
+    var snapped = min + steps * step;
+    var decimals = (String(step).split(".")[1] || "").length;
+    snapped = Number(snapped.toFixed(decimals));
+    return Math.min(max, Math.max(min, snapped));
   }
 
   function setRangeVisual(rangeEl, val, min, max) {
@@ -299,7 +304,32 @@
   var resetBtn = $("#calc-reset");
   var calcPreviewEl = $("#p-calc-preview");
 
-  var displayed = { perProject: 100, monthly: 200, annual: 2400 };
+  /* Sync HTML attributes & bounds from central config.js */
+  function syncCalcAttributes() {
+    var pairs = [
+      [pNumEl, pRangeEl, calcCfg.minProjectValue, calcCfg.maxProjectValue, calcCfg.stepProjectValue],
+      [cNumEl, cRangeEl, calcCfg.minCommission, calcCfg.maxCommission, calcCfg.stepCommission],
+      [nNumEl, nRangeEl, calcCfg.minProjects, calcCfg.maxProjects, calcCfg.stepProjects]
+    ];
+    pairs.forEach(function (item) {
+      for (var i = 0; i < 2; i++) {
+        if (!item[i]) continue;
+        item[i].setAttribute("min", String(item[2]));
+        item[i].setAttribute("max", String(item[3]));
+        item[i].setAttribute("step", String(item[4]));
+      }
+    });
+    var bPmin = $("#calc-bound-pmin");
+    var bPmax = $("#calc-bound-pmax");
+    var bNmin = $("#calc-bound-nmin");
+    var bNmax = $("#calc-bound-nmax");
+    if (bPmin) bPmin.textContent = formatEur(calcCfg.minProjectValue);
+    if (bPmax) bPmax.textContent = formatEur(calcCfg.maxProjectValue);
+    if (bNmin) bNmin.textContent = String(calcCfg.minProjects);
+    if (bNmax) bNmax.textContent = String(calcCfg.maxProjects);
+  }
+
+  var displayed = { perProject: 100, monthly: 100, annual: 1200 };
   var animFrame = 0;
 
   function computeCalc() {
@@ -315,18 +345,20 @@
     if (outAnnualEl) outAnnualEl.textContent = formatEur(vals.annual);
   }
 
-  function updateCalculator(animate) {
-    if (pNumEl) pNumEl.value = calcState.projectValue;
+  function updateCalculator(animate, skipNumInput) {
+    if (!skipNumInput) {
+      if (pNumEl) pNumEl.value = calcState.projectValue;
+      if (cNumEl) cNumEl.value = calcState.commissionPct;
+      if (nNumEl) nNumEl.value = calcState.projectsCount;
+    }
     if (pRangeEl) {
       pRangeEl.value = calcState.projectValue;
       setRangeVisual(pRangeEl, calcState.projectValue, calcCfg.minProjectValue, calcCfg.maxProjectValue);
     }
-    if (cNumEl) cNumEl.value = calcState.commissionPct;
     if (cRangeEl) {
       cRangeEl.value = calcState.commissionPct;
       setRangeVisual(cRangeEl, calcState.commissionPct, calcCfg.minCommission, calcCfg.maxCommission);
     }
-    if (nNumEl) nNumEl.value = calcState.projectsCount;
     if (nRangeEl) {
       nRangeEl.value = calcState.projectsCount;
       setRangeVisual(nRangeEl, calcState.projectsCount, calcCfg.minProjects, calcCfg.maxProjects);
@@ -338,11 +370,12 @@
     var target = computeCalc();
 
     if (calcPreviewEl) {
+      var perMonthTxt = tr("partner.calc.perMonthSuffix", "/ Monat");
       calcPreviewEl.textContent =
         formatEur(calcState.projectValue) + " × " +
         calcState.commissionPct + "% × " +
         calcState.projectsCount + " = " +
-        formatEur(target.monthly) + "/mo";
+        formatEur(target.monthly) + " " + perMonthTxt;
     }
 
     if (animFrame) cancelAnimationFrame(animFrame);
@@ -380,70 +413,50 @@
     animFrame = requestAnimationFrame(tick);
   }
 
-  if (pRangeEl && pNumEl) {
-    pRangeEl.addEventListener("input", function () {
-      calcState.projectValue = clampNumber(pRangeEl.value, calcCfg.minProjectValue, calcCfg.maxProjectValue, calcCfg.defaultProjectValue);
-      updateCalculator(true);
+  function bindCalcPair(rangeEl, numEl, key, min, max, step, defVal) {
+    if (!rangeEl || !numEl) return;
+    rangeEl.addEventListener("input", function () {
+      calcState[key] = normalizeStepValue(rangeEl.value, min, max, step, defVal);
+      updateCalculator(true, false);
     });
-    pNumEl.addEventListener("input", function () {
-      var raw = Number(pNumEl.value);
-      if (Number.isFinite(raw) && raw >= calcCfg.minProjectValue && raw <= calcCfg.maxProjectValue) {
-        calcState.projectValue = raw;
-        updateCalculator(true);
+    numEl.addEventListener("input", function () {
+      var parsed = parseFloat(String(numEl.value).replace(",", "."));
+      if (Number.isFinite(parsed) && parsed >= min && parsed <= max) {
+        var snapped = normalizeStepValue(parsed, min, max, step, defVal);
+        if (Math.abs(snapped - parsed) < 0.001) {
+          calcState[key] = snapped;
+          updateCalculator(true, true);
+        }
       }
     });
-    pNumEl.addEventListener("blur", function () {
-      calcState.projectValue = clampNumber(pNumEl.value, calcCfg.minProjectValue, calcCfg.maxProjectValue, calcCfg.defaultProjectValue);
-      updateCalculator(false);
+    function commit() {
+      calcState[key] = normalizeStepValue(numEl.value, min, max, step, defVal);
+      updateCalculator(false, false);
+    }
+    numEl.addEventListener("blur", commit);
+    numEl.addEventListener("keydown", function (ev) {
+      if (ev.key === "Enter") {
+        ev.preventDefault();
+        commit();
+      }
     });
   }
 
-  if (cRangeEl && cNumEl) {
-    cRangeEl.addEventListener("input", function () {
-      calcState.commissionPct = clampNumber(cRangeEl.value, calcCfg.minCommission, calcCfg.maxCommission, calcCfg.defaultCommission);
-      updateCalculator(true);
-    });
-    cNumEl.addEventListener("input", function () {
-      var raw = Number(cNumEl.value);
-      if (Number.isFinite(raw) && raw >= calcCfg.minCommission && raw <= calcCfg.maxCommission) {
-        calcState.commissionPct = raw;
-        updateCalculator(true);
-      }
-    });
-    cNumEl.addEventListener("blur", function () {
-      calcState.commissionPct = clampNumber(cNumEl.value, calcCfg.minCommission, calcCfg.maxCommission, calcCfg.defaultCommission);
-      updateCalculator(false);
-    });
-  }
-
-  if (nRangeEl && nNumEl) {
-    nRangeEl.addEventListener("input", function () {
-      calcState.projectsCount = Math.round(clampNumber(nRangeEl.value, calcCfg.minProjects, calcCfg.maxProjects, calcCfg.defaultProjects));
-      updateCalculator(true);
-    });
-    nNumEl.addEventListener("input", function () {
-      var raw = Math.round(Number(nNumEl.value));
-      if (Number.isFinite(raw) && raw >= calcCfg.minProjects && raw <= calcCfg.maxProjects) {
-        calcState.projectsCount = raw;
-        updateCalculator(true);
-      }
-    });
-    nNumEl.addEventListener("blur", function () {
-      calcState.projectsCount = Math.round(clampNumber(nNumEl.value, calcCfg.minProjects, calcCfg.maxProjects, calcCfg.defaultProjects));
-      updateCalculator(false);
-    });
-  }
+  syncCalcAttributes();
+  bindCalcPair(pRangeEl, pNumEl, "projectValue", calcCfg.minProjectValue, calcCfg.maxProjectValue, calcCfg.stepProjectValue, calcCfg.defaultProjectValue);
+  bindCalcPair(cRangeEl, cNumEl, "commissionPct", calcCfg.minCommission, calcCfg.maxCommission, calcCfg.stepCommission, calcCfg.defaultCommission);
+  bindCalcPair(nRangeEl, nNumEl, "projectsCount", calcCfg.minProjects, calcCfg.maxProjects, calcCfg.stepProjects, calcCfg.defaultProjects);
 
   if (minusBtn) {
     minusBtn.addEventListener("click", function () {
-      calcState.projectsCount = Math.max(calcCfg.minProjects, calcState.projectsCount - 1);
-      updateCalculator(true);
+      calcState.projectsCount = normalizeStepValue(calcState.projectsCount - calcCfg.stepProjects, calcCfg.minProjects, calcCfg.maxProjects, calcCfg.stepProjects, calcCfg.defaultProjects);
+      updateCalculator(true, false);
     });
   }
   if (plusBtn) {
     plusBtn.addEventListener("click", function () {
-      calcState.projectsCount = Math.min(calcCfg.maxProjects, calcState.projectsCount + 1);
-      updateCalculator(true);
+      calcState.projectsCount = normalizeStepValue(calcState.projectsCount + calcCfg.stepProjects, calcCfg.minProjects, calcCfg.maxProjects, calcCfg.stepProjects, calcCfg.defaultProjects);
+      updateCalculator(true, false);
     });
   }
 
@@ -452,11 +465,11 @@
       calcState.projectValue = calcCfg.defaultProjectValue;
       calcState.commissionPct = calcCfg.defaultCommission;
       calcState.projectsCount = calcCfg.defaultProjects;
-      updateCalculator(true);
+      updateCalculator(true, false);
     });
   }
 
-  updateCalculator(false);
+  updateCalculator(false, false);
 
   /* ---------- 6. Portfolio Project Links from config.js ---------- */
   $$("[data-project-link]").forEach(function (link) {
@@ -508,6 +521,25 @@
   /* ---------- 8. Model Selection CTAs -> Form Integration ---------- */
   var modelSelect = $("#p-model");
   var modelConfirm = $("#p-model-confirm");
+  var calcOptWrap = $("#p-calc-opt-wrap");
+  var includeCalcInput = $("#p-include-calc");
+
+  function syncConditionalCalcOption(val) {
+    var isReferral = val === "referral";
+    if (calcOptWrap) {
+      if (isReferral) {
+        calcOptWrap.removeAttribute("hidden");
+        calcOptWrap.removeAttribute("inert");
+      } else {
+        calcOptWrap.setAttribute("hidden", "");
+        calcOptWrap.setAttribute("inert", "");
+      }
+    }
+    if (includeCalcInput) {
+      includeCalcInput.disabled = !isReferral;
+      if (!isReferral) includeCalcInput.checked = false;
+    }
+  }
 
   function getModelLabel(val) {
     var keyMap = {
@@ -520,6 +552,7 @@
   }
 
   function showModelConfirmation(val) {
+    syncConditionalCalcOption(val);
     if (!modelConfirm) return;
     if (!val) {
       modelConfirm.hidden = true;
@@ -531,6 +564,7 @@
   }
 
   if (modelSelect) {
+    syncConditionalCalcOption(modelSelect.value);
     modelSelect.addEventListener("change", function () {
       showModelConfirmation(modelSelect.value);
       var field = modelSelect.closest(".field");
@@ -552,10 +586,12 @@
           setFieldError(modelSelect, "");
         }
       }
+      /* Avoid opening virtual keyboard on touch devices when scrolling from model CTAs */
+      var finePtr = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
       scrollToSection(contactSection, function () {
+        if (!finePtr) return;
         var nameInp = $("#p-name");
         if (nameInp && !nameInp.value) nameInp.focus({ preventScroll: true });
-        else if (modelSelect) modelSelect.focus({ preventScroll: true });
       });
     });
   });
@@ -575,7 +611,6 @@
   var emailInput = $("#p-email");
   var websiteInput = $("#p-website");
   var messageInput = $("#p-message");
-  var includeCalcInput = $("#p-include-calc");
   var submitBtn = $("#p-submit");
   var submitLabel = $(".btn__label", submitBtn);
   var statusEl = $("#p-status");
@@ -672,7 +707,7 @@
     statusEl.appendChild(strong);
     statusEl.appendChild(span);
     if (withMail && mail) {
-      span.appendChild(document.createTextNode(tr("form.status.directMail", " Du kannst uns auch direkt schreiben: ")));
+      span.appendChild(document.createTextNode(tr("partner.form.directMail", " Sie können mir auch direkt schreiben: ")));
       var a = document.createElement("a");
       a.href = "mailto:" + mail;
       a.dir = "ltr";
@@ -738,14 +773,14 @@
       data.set("Kooperationsmodell", modelSelect.value + " (" + getModelLabel(modelSelect.value) + ")");
       data.set("Nachricht", messageInput.value.trim());
 
-      if (includeCalcInput && includeCalcInput.checked) {
+      if (modelSelect.value === "referral" && includeCalcInput && includeCalcInput.checked) {
         var calcVals = computeCalc();
         data.set(
           "Rechenbeispiel_Orientierung",
           "Unverbindliche Beispielrechnung: Projektwert " + calcState.projectValue + " EUR, " +
           "Beispiel-Provision " + calcState.commissionPct + "%, " +
           calcState.projectsCount + " Projekte/Monat -> " +
-          calcVals.monthly + " EUR/Monat"
+          calcVals.perProject + " EUR/Projekt (" + calcVals.monthly + " EUR/Monat)"
         );
       }
 
@@ -763,8 +798,10 @@
         body: data,
         signal: ctrl ? ctrl.signal : undefined
       }).then(function (res) {
-        return res.json().catch(function () { return {}; }).then(function (json) {
-          if (!res.ok || (json && (json.errors || json.ok === false))) throw new Error("Formspree HTTP " + res.status);
+        return res.json().catch(function () { return null; }).then(function (json) {
+          if (!res.ok || !json || json.ok !== true || json.errors) {
+            throw new Error("Formspree HTTP " + res.status);
+          }
         });
       }).then(function () {
         partnerForm.reset();
@@ -783,7 +820,8 @@
   /* ---------- 10. Language Change Listener ---------- */
   if (window.SFY_I18N && window.SFY_I18N.onChange) {
     window.SFY_I18N.onChange(function () {
-      updateCalculator(false);
+      syncCalcAttributes();
+      updateCalculator(false, false);
       syncStickyMetrics();
       if (modelSelect && modelSelect.value) {
         showModelConfirmation(modelSelect.value);

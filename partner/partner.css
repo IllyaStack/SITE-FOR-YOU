@@ -24,11 +24,14 @@
   margin-bottom: 16px;
 }
 .p-hero__title {
-  font-size: clamp(2.4rem, 6.2vw, 4.75rem);
+  font-size: clamp(2.5rem, 6.2vw, 4.75rem);
   line-height: 1.02;
   letter-spacing: -.04em;
   font-weight: 700;
   margin-bottom: 20px;
+}
+.p-hero__line {
+  display: block;
 }
 .p-hero__sub {
   font-size: clamp(1.025rem, 1.8vw, 1.1875rem);
@@ -174,9 +177,14 @@
   pointer-events: none;
 }
 
+.eco__mobile-link {
+  display: none;
+}
+
 @media (max-width: 479px) {
-  .eco { aspect-ratio: auto; min-height: 330px; padding: 14px; display: grid; gap: 10px; }
+  .eco { aspect-ratio: auto; min-height: 0; padding: 16px; display: grid; gap: 12px; }
   .eco__svg, .eco__pill { display: none; }
+  .eco__nodes { display: grid; gap: 6px; }
   .eco__node {
     position: static;
     transform: none;
@@ -187,7 +195,20 @@
   .eco__node:hover,
   .eco__node:focus-visible,
   .eco__node.is-active { transform: none; }
-  .eco__hint { position: static; text-align: start; margin-top: 4px; }
+  .eco__mobile-link {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding-inline-start: 14px;
+    margin-inline-start: 14px;
+    border-inline-start: 1.5px dashed rgba(250, 250, 248, .28);
+    padding-block: 4px;
+    font-size: .74rem;
+    color: rgba(250, 250, 248, .72);
+  }
+  .eco__mobile-arrow { font-weight: 700; color: var(--light); }
+  .eco__mobile-sep { opacity: .45; }
+  .eco__hint { position: static; text-align: start; margin-top: 2px; }
 }
 
 /* ---------- Target Partners Grid ---------- */
@@ -260,10 +281,11 @@
 .models-grid {
   display: grid;
   gap: 20px;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
 }
 .model-card {
-  padding: clamp(26px, 3.5vw, 38px);
+  min-width: 0;
+  padding: clamp(22px, 2.8vw, 34px);
   border: 1px solid var(--line);
   border-radius: 12px;
   background: var(--white);
@@ -307,9 +329,11 @@
 }
 .model-card__mini { color: var(--muted); }
 .model-card__title {
-  font-size: 1.45rem;
+  font-size: clamp(1.2rem, 2vw, 1.42rem);
   letter-spacing: -.025em;
-  line-height: 1.15;
+  line-height: 1.18;
+  overflow-wrap: break-word;
+  hyphens: auto;
 }
 .model-card__sub {
   font-size: .925rem;
@@ -352,6 +376,10 @@
 }
 .model-card .btn {
   margin-top: auto;
+  white-space: normal;
+  text-align: center;
+  line-height: 1.25;
+  padding-block: 12px;
 }
 @media (hover: hover) and (pointer: fine) {
   .model-card:hover {
@@ -649,8 +677,8 @@
 .calc__actions { display: grid; gap: 10px; }
 .calc__disclaimer {
   margin-top: 20px;
-  font-size: .84rem;
-  color: #44484d;
+  font-size: .875rem;
+  color: #3a3e42;
   line-height: 1.6;
   max-width: 78ch;
 }
@@ -957,6 +985,7 @@
   border-radius: 8px;
   background: rgba(250, 250, 248, .02);
 }
+.p-calc-opt[hidden] { display: none; }
 .p-check {
   display: flex;
   align-items: flex-start;
@@ -1013,13 +1042,13 @@
 
 /* ---------- Responsive Breakpoints ---------- */
 @media (min-width: 640px) {
-  .targets-grid { grid-template-columns: repeat(2, 1fr); }
-  .why-list { grid-template-columns: repeat(2, 1fr); }
+  .targets-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .why-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (min-width: 900px) {
   .p-hero__in {
-    grid-template-columns: 1.05fr .95fr;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
   }
   .timeline {
     padding-inline-start: 0;
@@ -1038,21 +1067,24 @@
     height: 100%;
   }
   .timeline__steps {
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 18px;
   }
   .calc {
-    grid-template-columns: 1.15fr .85fr;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
   }
   .scenario {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: 36px;
   }
 }
 
 @media (min-width: 980px) {
-  .targets-grid { grid-template-columns: repeat(3, 1fr); }
-  .models-grid { grid-template-columns: repeat(3, 1fr); }
+  .targets-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (min-width: 1040px) {
+  .models-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
 /* ---------- Reduced Motion ---------- */

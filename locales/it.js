@@ -230,18 +230,19 @@ window.SFY_LOCALES["it"] = {
   },
   partner: {
     meta: {
-      title: "Partnership per Sviluppo Web a Vienna e Mödling | Site For You",
-      description: "Diventa partner di Site For You. Sviluppo web su misura, modelli di segnalazione equi e soluzioni white-label per aziende e agenzie a Vienna e in Bassa Austria.",
-      ogTitle: "Partnership per Sviluppo Web a Vienna e Mödling | Site For You",
-      ogDescription: "Sviluppo web su misura, modelli di segnalazione equi e soluzioni white-label per aziende e agenzie a Vienna e in Bassa Austria."
+      title: "Sviluppo Web per Partner a Vienna | Site For You",
+      description: "Il tuo partner per lo sviluppo web a Vienna. Collaborazione flessibile, provvigioni di segnalazione individuali e sviluppo white-label per agenzie e aziende.",
+      ogTitle: "Sviluppo Web per Partner a Vienna | Site For You",
+      ogDescription: "Il tuo partner per lo sviluppo web a Vienna. Collaborazione flessibile, provvigioni di segnalazione individuali e sviluppo white-label per agenzie e aziende."
     },
     nav: {
       skip: "Salta al contenuto"
     },
     hero: {
       eyebrow: "PARTNERSHIP",
-      title: "Rendere possibile di più, insieme.",
-      subtitle: "I tuoi clienti hanno bisogno di un sito web? Mi occupo io della realizzazione. Tu ampli la tua offerta e benefici di ogni segnalazione andata a buon fine.",
+      titleLine1: "Tu segnali.",
+      titleLine2: "Io sviluppo.",
+      subtitle: "Amplia la tua offerta con lo sviluppo web professionale. Mi occupo io della realizzazione – dalla prima consulenza fino all'assistenza continua.",
       ctaPrimary: "Diventa partner",
       ctaSecondary: "Come funziona",
       b1: "Nessun numero minimo di segnalazioni",
@@ -251,14 +252,14 @@ window.SFY_LOCALES["it"] = {
       nodePartner: "La tua azienda",
       nodePartnerSub: "IT · Agenzia · Consulenza",
       nodeStudio: "Site For You",
-      nodeStudioSub: "Sviluppo Web · Mödling",
+      nodeStudioSub: "Sviluppo Web · Vienna",
       nodeClient: "Cliente comune",
-      nodeClientSub: "PMI · Vienna e Bassa Austria",
+      nodeClientSub: "Aziende · Vienna",
       edgeReferral: "Segnalazione",
       edgeDev: "Sviluppo Web",
       edgeCollab: "Collaborazione",
       edgePayout: "Compenso",
-      hintDefault: "Passa il cursore o seleziona un nodo per vedere i ruoli nella collaborazione.",
+      hintDefault: "Seleziona un ruolo per scoprire di più sulla nostra collaborazione.",
       hintPartner: "Segnali richieste di clienti idonee o collabori con me su progetti condivisi.",
       hintStudio: "Mi occupo di consulenza, progettazione, sviluppo web e realizzazione tecnica.",
       hintClient: "Il tuo cliente riceve un sito web su misura da una collaborazione coordinata."
@@ -284,7 +285,7 @@ window.SFY_LOCALES["it"] = {
     models: {
       title: "Tre modalità di collaborazione.",
       subtitle: "In base al progetto, al rapporto con il cliente e alle esigenze, troviamo il modello più adatto per collaborare.",
-      recommendedBadge: "Inizio più frequente",
+      recommendedBadge: "Punto di partenza consigliato",
       m1Num: "01",
       m1Title: "Partnership di segnalazione",
       m1Sub: "Per aziende con una rete di clienti esistente.",
@@ -345,6 +346,8 @@ window.SFY_LOCALES["it"] = {
       resPerProject: "Provvigione per progetto",
       resMonthly: "Possibile provvigione mensile",
       resAnnual: "Proiezione annuale",
+      perMonthSuffix: "/ mese",
+      perYearSuffix: "/ anno",
       barLabel: "Rapporto tra provvigione esemplificativa e valore del progetto",
       barPartner: "Provvigione esemplificativa",
       barProject: "Valore residuo del progetto",
@@ -398,7 +401,7 @@ window.SFY_LOCALES["it"] = {
       w3Desc: "Ambito, responsabilità e compenso vengono definiti insieme prima dell'inizio.",
       w4Num: "04",
       w4Title: "Vicinanza regionale",
-      w4Desc: "Referente personale da Mödling per aziende a Vienna e in Bassa Austria.",
+      w4Desc: "Referente personale per aziende a Vienna.",
       w5Num: "05",
       w5Title: "Assistenza a lungo termine",
       w5Desc: "Anche dopo la pubblicazione il sito web può essere gestito e sviluppato tecnicamente.",
@@ -427,7 +430,7 @@ window.SFY_LOCALES["it"] = {
       q9: "Posso iniziare segnalando un singolo progetto?",
       a9: "Sì. Una collaborazione può sempre iniziare con una singola segnalazione o un progetto comune.",
       q10: "In quali regioni è possibile collaborare?",
-      a10: "Il mio focus è su Vienna e Bassa Austria. Previo accordo è possibile collaborare digitalmente anche oltre."
+      a10: "Il mio focus è su Vienna. La collaborazione è possibile anche in tutta l'Austria."
     },
     form: {
       title: "Collaboriamo insieme.",
@@ -467,7 +470,8 @@ window.SFY_LOCALES["it"] = {
       statusUnconfiguredTitle: "Invio al momento non possibile.",
       statusUnconfiguredText: "Il modulo non è ancora configurato.",
       statusNoCryptoTitle: "Invio non possibile.",
-      statusNoCryptoText: "Il tuo browser non supporta la generazione del numero di riferimento. Usa un browser aggiornato."
+      statusNoCryptoText: "Il tuo browser non supporta la generazione del numero di riferimento. Usa un browser aggiornato.",
+      directMail: " Puoi anche scrivermi direttamente a: "
     }
   },
   legal: {

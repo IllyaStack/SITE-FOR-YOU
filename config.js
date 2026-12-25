@@ -30,17 +30,17 @@ window.SITE_CONFIG = {
   partnership: {
     calculator: {
       minProjectValue: 300,
-      maxProjectValue: 10000,
+      maxProjectValue: 5000,
       stepProjectValue: 50,
       defaultProjectValue: 1000,
-      minCommission: 1,
-      maxCommission: 25,
+      minCommission: 5,
+      maxCommission: 20,
       stepCommission: 1,
       defaultCommission: 10,
       minProjects: 1,
-      maxProjects: 10,
+      maxProjects: 5,
       stepProjects: 1,
-      defaultProjects: 2
+      defaultProjects: 1
     },
     models: ["referral", "project", "whitelabel", "open"],
     form: {

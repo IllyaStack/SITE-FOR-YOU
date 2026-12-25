@@ -230,18 +230,19 @@ window.SFY_LOCALES["en"] = {
   },
   partner: {
     meta: {
-      title: "Web Development Partnership in Vienna & Mödling | Site For You",
-      description: "Become a partner of Site For You. Custom web development, fair referral models, and white-label solutions for businesses and agencies in Vienna and Lower Austria.",
-      ogTitle: "Web Development Partnership in Vienna & Mödling | Site For You",
-      ogDescription: "Custom web development, fair referral models, and white-label solutions for businesses and agencies in Vienna and Lower Austria."
+      title: "Web Development for Partners in Vienna | Site For You",
+      description: "Your web development partner in Vienna. Flexible cooperation, individual referral commissions, and white-label development for agencies and businesses.",
+      ogTitle: "Web Development for Partners in Vienna | Site For You",
+      ogDescription: "Your web development partner in Vienna. Flexible cooperation, individual referral commissions, and white-label development for agencies and businesses."
     },
     nav: {
       skip: "Skip to content"
     },
     hero: {
       eyebrow: "PARTNERSHIPS",
-      title: "Making more possible together.",
-      subtitle: "Your clients need a website? I handle the implementation. You expand your offering and benefit from every successful referral.",
+      titleLine1: "You refer.",
+      titleLine2: "I build.",
+      subtitle: "Expand your offering with professional web development. I handle the implementation — from initial consultation to ongoing care.",
       ctaPrimary: "Become a partner",
       ctaSecondary: "How it works",
       b1: "No minimum number of referrals",
@@ -251,14 +252,14 @@ window.SFY_LOCALES["en"] = {
       nodePartner: "Your Company",
       nodePartnerSub: "IT · Agency · Consulting",
       nodeStudio: "Site For You",
-      nodeStudioSub: "Web Development · Mödling",
+      nodeStudioSub: "Web Development · Vienna",
       nodeClient: "Shared Client",
-      nodeClientSub: "SME · Vienna & Lower Austria",
+      nodeClientSub: "Businesses · Vienna",
       edgeReferral: "Referral",
       edgeDev: "Web Development",
       edgeCollab: "Cooperation",
       edgePayout: "Commission",
-      hintDefault: "Hover over or select a node to see each party's role in the partnership.",
+      hintDefault: "Select a role to learn more about how we collaborate.",
       hintPartner: "You refer suitable client inquiries or collaborate with me on joint projects.",
       hintStudio: "I handle consultation, concept, web development, and technical implementation.",
       hintClient: "Your client receives a tailored website from a coordinated partnership."
@@ -284,7 +285,7 @@ window.SFY_LOCALES["en"] = {
     models: {
       title: "Three ways to collaborate.",
       subtitle: "Depending on the project, client relationship, and needs, we find the right model for working together.",
-      recommendedBadge: "Most common start",
+      recommendedBadge: "Recommended start",
       m1Num: "01",
       m1Title: "Referral Partnership",
       m1Sub: "For businesses with an existing client network.",
@@ -345,6 +346,8 @@ window.SFY_LOCALES["en"] = {
       resPerProject: "Commission per project",
       resMonthly: "Potential monthly commission",
       resAnnual: "Annual projection",
+      perMonthSuffix: "/ month",
+      perYearSuffix: "/ year",
       barLabel: "Ratio between example commission and project value",
       barPartner: "Example commission",
       barProject: "Remaining project value",
@@ -398,7 +401,7 @@ window.SFY_LOCALES["en"] = {
       w3Desc: "Scope, responsibilities, and compensation are agreed together before the project starts.",
       w4Num: "04",
       w4Title: "Regional Presence",
-      w4Desc: "Personal point of contact from Mödling for businesses in Vienna and Lower Austria.",
+      w4Desc: "Personal point of contact for businesses in Vienna.",
       w5Num: "05",
       w5Title: "Long-Term Care",
       w5Desc: "Even after launch, the website can be technically maintained and further developed.",
@@ -427,7 +430,7 @@ window.SFY_LOCALES["en"] = {
       q9: "Can I start by referring a single project?",
       a9: "Yes. A cooperation can always begin with a single referral or one joint project.",
       q10: "In which regions is cooperation possible?",
-      a10: "My focus is on Vienna and Lower Austria. Digital cooperation beyond these regions is also possible by arrangement."
+      a10: "My focus is on Vienna. Cooperation is also possible across Austria."
     },
     form: {
       title: "Let's work together.",
@@ -467,7 +470,8 @@ window.SFY_LOCALES["en"] = {
       statusUnconfiguredTitle: "Unable to send right now.",
       statusUnconfiguredText: "The form is not configured yet.",
       statusNoCryptoTitle: "Unable to send.",
-      statusNoCryptoText: "Your browser does not support generating the reference number. Please use a modern browser."
+      statusNoCryptoText: "Your browser does not support generating the reference number. Please use a modern browser.",
+      directMail: " You can also write to me directly: "
     }
   },
   legal: {

@@ -230,18 +230,19 @@ window.SFY_LOCALES["tr"] = {
   },
   partner: {
     meta: {
-      title: "Viyana ve Mödling'de Web Geliştirme İş Ortaklığı | Site For You",
-      description: "Site For You iş ortağı olun. Viyana ve Aşağı Avusturya'daki şirketler ve ajanslar için özel web geliştirme, adil komisyon modelleri ve white-label çözümler.",
-      ogTitle: "Viyana ve Mödling'de Web Geliştirme İş Ortaklığı | Site For You",
-      ogDescription: "Viyana ve Aşağı Avusturya'daki şirketler ve ajanslar için özel web geliştirme, adil komisyon modelleri ve white-label çözümler."
+      title: "Viyana'da İş Ortakları İçin Web Geliştirme | Site For You",
+      description: "Viyana'daki web geliştirme iş ortağınız. Ajanslar ve şirketler için esnek iş birliği, bireysel yönlendirme komisyonları ve white-label geliştirme.",
+      ogTitle: "Viyana'da İş Ortakları İçin Web Geliştirme | Site For You",
+      ogDescription: "Viyana'daki web geliştirme iş ortağınız. Ajanslar ve şirketler için esnek iş birliği, bireysel yönlendirme komisyonları ve white-label geliştirme."
     },
     nav: {
       skip: "İçeriğe geç"
     },
     hero: {
       eyebrow: "İŞ ORTAKLIKLARI",
-      title: "Birlikte daha fazlasını mümkün kılalım.",
-      subtitle: "Müşterilerinizin bir web sitesine mi ihtiyacı var? Teknik uygulamayı ben üstleniyorum. Siz hizmet yelpazenizi genişletin ve başarılı yönlendirmelerden kazanç sağlayın.",
+      titleLine1: "Siz yönlendirin.",
+      titleLine2: "Ben geliştireyim.",
+      subtitle: "Hizmet yelpazenizi profesyonel web geliştirme ile genişletin. İlk danışmanlıktan sürekli bakıma kadar tüm uygulamayı ben üstleniyorum.",
       ctaPrimary: "İş ortağı olun",
       ctaSecondary: "Nasıl çalışır",
       b1: "Minimum yönlendirme zorunluluğu yok",
@@ -251,14 +252,14 @@ window.SFY_LOCALES["tr"] = {
       nodePartner: "Şirketiniz",
       nodePartnerSub: "BT · Ajans · Danışmanlık",
       nodeStudio: "Site For You",
-      nodeStudioSub: "Web Geliştirme · Mödling",
+      nodeStudioSub: "Web Geliştirme · Viyana",
       nodeClient: "Ortak Müşteri",
-      nodeClientSub: "KOBİ · Viyana ve Aşağı Avusturya",
+      nodeClientSub: "Şirketler · Viyana",
       edgeReferral: "Yönlendirme",
       edgeDev: "Web Geliştirme",
       edgeCollab: "İş Birliği",
       edgePayout: "Komisyon",
-      hintDefault: "İş birliğindeki rolleri görmek için bir düğümün üzerine gelin veya seçin.",
+      hintDefault: "İş birliği hakkında daha fazla bilgi edinmek için bir rol seçin.",
       hintPartner: "Uygun müşteri taleplerini yönlendirirsiniz veya ortak projelerde benimle birlikte çalışırsınız.",
       hintStudio: "Danışmanlık, konsept, web geliştirme ve teknik uygulamayı ben üstleniyorum.",
       hintClient: "Müşteriniz uyumlu bir iş birliğiyle özel bir web sitesine kavuşur."
@@ -284,7 +285,7 @@ window.SFY_LOCALES["tr"] = {
     models: {
       title: "Üç farklı iş birliği modeli.",
       subtitle: "Projeye, müşteri ilişkisine ve ihtiyaca göre bizim için en uygun iş birliği modelini belirliyoruz.",
-      recommendedBadge: "En yaygın başlangıç",
+      recommendedBadge: "Önerilen başlangıç",
       m1Num: "01",
       m1Title: "Yönlendirme Ortaklığı",
       m1Sub: "Mevcut müşteri ağına sahip şirketler için.",
@@ -345,6 +346,8 @@ window.SFY_LOCALES["tr"] = {
       resPerProject: "Proje başına komisyon",
       resMonthly: "Olası aylık komisyon",
       resAnnual: "Yıllık projeksiyon",
+      perMonthSuffix: "/ ay",
+      perYearSuffix: "/ yıl",
       barLabel: "Örnek komisyon ile proje değeri arasındaki oran",
       barPartner: "Örnek komisyon",
       barProject: "Kalan proje değeri",
@@ -398,7 +401,7 @@ window.SFY_LOCALES["tr"] = {
       w3Desc: "Kapsam, sorumluluklar ve ücretlendirme proje başlamadan önce birlikte belirlenir.",
       w4Num: "04",
       w4Title: "Bölgesel Yakınlık",
-      w4Desc: "Viyana ve Aşağı Avusturya'daki şirketler için Mödling'den kişisel muhatap.",
+      w4Desc: "Viyana'daki şirketler için kişisel muhatap.",
       w5Num: "05",
       w5Title: "Uzun Vadeli Bakım",
       w5Desc: "Yayına alındıktan sonra da web sitesi teknik olarak yönetilebilir ve geliştirilebilir.",
@@ -427,7 +430,7 @@ window.SFY_LOCALES["tr"] = {
       q9: "Önce tek bir proje yönlendirerek başlayabilir miyim?",
       a9: "Evet. Bir iş birliği her zaman tek bir yönlendirme veya tek bir ortak proje ile başlayabilir.",
       q10: "Hangi bölgelerde iş birliği mümkündür?",
-      a10: "Odak noktam Viyana ve Aşağı Avusturya'dır. Anlaşmaya bağlı olarak bu bölgeler dışında da dijital iş birliği mümkündür."
+      a10: "Odak noktam Viyana'dır. Avusturya genelinde de iş birliği mümkündür."
     },
     form: {
       title: "Birlikte çalışalım.",
@@ -467,7 +470,8 @@ window.SFY_LOCALES["tr"] = {
       statusUnconfiguredTitle: "Şu anda gönderilemiyor.",
       statusUnconfiguredText: "Form henüz yapılandırılmamış.",
       statusNoCryptoTitle: "Gönderilemiyor.",
-      statusNoCryptoText: "Tarayıcınız referans numarası oluşturmayı desteklemiyor. Lütfen güncel bir tarayıcı kullanın."
+      statusNoCryptoText: "Tarayıcınız referans numarası oluşturmayı desteklemiyor. Lütfen güncel bir tarayıcı kullanın.",
+      directMail: " Bana doğrudan da yazabilirsiniz: "
     }
   },
   legal: {
