@@ -163,6 +163,21 @@
       document.title = t("meta.privacyTitle");
       var descPriv = document.querySelector('meta[name="description"]');
       if (descPriv) descPriv.setAttribute("content", t("meta.privacyDesc"));
+    } else if (pageType === "partner") {
+      document.title = t("partner.meta.title");
+      var descPartner = document.querySelector('meta[name="description"]');
+      if (descPartner) descPartner.setAttribute("content", t("partner.meta.description"));
+      var ogTitleP = document.querySelector('meta[property="og:title"]');
+      if (ogTitleP) ogTitleP.setAttribute("content", t("partner.meta.ogTitle"));
+      var ogDescP = document.querySelector('meta[property="og:description"]');
+      if (ogDescP) ogDescP.setAttribute("content", t("partner.meta.ogDescription"));
+      var ogLocP = document.querySelector('meta[property="og:locale"]');
+      if (ogLocP) ogLocP.setAttribute("content", t("meta.ogLocale"));
+      var partnerUrl = siteUrl + "/partner/";
+      var canonP = document.querySelector('link[rel="canonical"]');
+      if (canonP) canonP.setAttribute("href", partnerUrl);
+      var ogUrlP = document.querySelector('meta[property="og:url"]');
+      if (ogUrlP) ogUrlP.setAttribute("content", partnerUrl);
     } else {
       document.title = t("meta.title");
       var desc = document.querySelector('meta[name="description"]');
@@ -240,6 +255,7 @@
     var path = window.location.pathname || "/";
     var basePath = path
       .replace(/\/(en|uk|tr|it|zh|ar)\/(index\.html)?$/i, "/")
+      .replace(/\/partner\/(index\.html)?$/i, "/")
       .replace(/\/(index|impressum|datenschutz)\.html$/i, "/");
     if (basePath.slice(-1) !== "/") basePath += "/";
     return basePath;
@@ -462,6 +478,56 @@
     });
   }
 
+  /* ---------- Mobiles Navigationsmenü initialisieren ---------- */
+  function initMobileNav() {
+    var toggle = document.getElementById("nav-toggle");
+    var drawer = document.getElementById("mobile-nav");
+    if (!toggle || !drawer) return;
+
+    var open = false;
+    function setOpen(next) {
+      open = !!next;
+      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+      toggle.setAttribute("aria-label", t(open ? "nav.menuClose" : "nav.menuOpen"));
+      drawer.classList.toggle("is-open", open);
+      if (open) {
+        drawer.removeAttribute("hidden");
+        drawer.removeAttribute("inert");
+      } else {
+        drawer.setAttribute("inert", "");
+        drawer.setAttribute("hidden", "");
+      }
+    }
+
+    toggle.addEventListener("click", function (ev) {
+      ev.stopPropagation();
+      setOpen(!open);
+    });
+
+    drawer.addEventListener("click", function (ev) {
+      if (ev.target && ev.target.closest && ev.target.closest("a")) {
+        setOpen(false);
+      }
+    });
+
+    document.addEventListener("keydown", function (ev) {
+      if (ev.key === "Escape" && open) {
+        setOpen(false);
+        toggle.focus({ preventScroll: true });
+      }
+    });
+
+    document.addEventListener("pointerdown", function (ev) {
+      if (open && !drawer.contains(ev.target) && !toggle.contains(ev.target)) {
+        setOpen(false);
+      }
+    });
+
+    listeners.push(function () {
+      toggle.setAttribute("aria-label", t(open ? "nav.menuClose" : "nav.menuOpen"));
+    });
+  }
+
   checkCompleteness();
   currentLang = detectInitialLang();
 
@@ -478,6 +544,7 @@
   };
 
   initSwitcher();
+  initMobileNav();
   /* Beim ersten Laden Sprache anwenden; URL nur aktualisieren, falls explizit per Saved Preference gewechselt */
   setLanguage(currentLang, { persist: !!detectRouteLang() || !!getSavedLang(), updateUrl: true });
 })();

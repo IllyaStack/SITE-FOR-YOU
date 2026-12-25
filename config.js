@@ -24,5 +24,28 @@ window.SITE_CONFIG = {
     h11:       { url: "https://illyastack.github.io/H11-demo/",                                          image: "assets/portfolio/h11.webp" },        // H11 Neubau
     hairnails: { url: "https://illyastack.github.io/HairNails-demo/",                                    image: "assets/portfolio/hairnails.webp" },  // Hairnails
     loz:       { url: "https://illyastack.github.io/loz-redesign-demo/",                                 image: "assets/portfolio/loz.webp" }         // Loz
+  },
+
+  /* PARTNERSCHAFT: Zentrale Konfiguration für /partner/ (Rechner-Grenzen, Modelle, Formular) */
+  partnership: {
+    calculator: {
+      minProjectValue: 300,
+      maxProjectValue: 10000,
+      stepProjectValue: 50,
+      defaultProjectValue: 1000,
+      minCommission: 1,
+      maxCommission: 25,
+      stepCommission: 1,
+      defaultCommission: 10,
+      minProjects: 1,
+      maxProjects: 10,
+      stepProjects: 1,
+      defaultProjects: 2
+    },
+    models: ["referral", "project", "whitelabel", "open"],
+    form: {
+      identifier: "partnership-inquiry",
+      subjectPrefix: "[Site For You] Neue Partnerschaftsanfrage"
+    }
   }
 };
